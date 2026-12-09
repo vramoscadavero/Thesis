@@ -46,7 +46,9 @@ def chiama_modello_testo(prompt):
     return testo, tempo, dati["usage"]["prompt_tokens"], dati["usage"]["completion_tokens"]
 
 def main():
-    dataset = genera_prompt("data/glint/ofiq_glint_10000.csv", results_dir)
+    dataset = genera_prompt("data/glint/ofiq_glint_10003.csv", 
+                            soglie_path="/Users/vramoscadavero/unibo/Thesis/outputs/soglie/soglie_v3.json",
+                            out_dir=results_dir)
 
     csv_path = results_dir / f"risultati_llm_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
     campi = ["timestamp", "modello", "file", "prompt", "risposta",

@@ -14,11 +14,18 @@ STANDARD = [("HeadPoseYawFrontal", 5.0, "turned_icao"),
             ("HeadPoseRollFrontal", 8.0, "roll_icao")]
 
 PHRASES = {
-    "eyes_covered": "eyes partly covered", "face_occluded": "face partly occluded",
-    "turned": "head turned", "strongly_turned": "head strongly turned",
-    "not_neutral": "non-neutral expression", "not_neutral_tono": "non-neutral expression",
-    "mouth_open": "mouth open", "eyes_closed": "eyes closed", "head_covering": "head covering",
-    "blurry": "blurry image", "uneven_light": "uneven lighting", "bad_exposure": "badly exposed image",
+    "eyes_covered": "eyes partly covered",
+    "face_occluded": "face partly occluded",
+    "turned": "head turned", 
+    "strongly_turned": "head strongly turned",
+    "not_neutral": "non-neutral expression",
+    "not_neutral_tono": "non-neutral expression",
+    "mouth_open": "mouth open", 
+    "eyes_closed": "eyes closed", 
+    "head_covering": "head covering",
+    "blurry": "blurry image", 
+    "uneven_light": "uneven lighting", 
+    "bad_exposure": "badly exposed image",
     "bad_background": "non-uniform background",
 }
 

@@ -1,0 +1,2502 @@
+{
+  "meta": {
+    "version": "soglie_v3",
+    "created": "2026-12-08T23:34:27",
+    "convention": "scalar 0-100, alto = meglio; il fatto scatta se scalar < threshold. Posa (method=native_graded): gradi, ok se |angolo| <= tolerance_deg, poi livelli lieve/moderata/forte dai bordi edges_pos_deg / edges_neg_deg. Mappature native->scalar: OFIQ Public Report V1.2",
+    "params": {
+      "min_tpr": 0.7,
+      "max_fpr": 0.2,
+      "k": 20,
+      "min_n": 20,
+      "pct": 10,
+      "pct_strong": 3,
+      "min_tail": 60,
+      "min_below": 30,
+      "tie_margin": 0.05,
+      "calib_frac": 0.5,
+      "pool": [
+        "glint",
+        "feret",
+        "cfd"
+      ],
+      "ref_by_comp": {},
+      "seed": 0
+    }
+  },
+  "facts": [
+    {
+      "component": "EyesVisible",
+      "fact": "eyes_covered",
+      "method": "labels",
+      "needs_confirmation": false,
+      "n_pos": 188,
+      "n_neg": 1209,
+      "threshold": 100,
+      "splits_used": 20,
+      "threshold_sd": 0.0,
+      "tpr_heldout": 0.7686220203090037,
+      "tpr_heldout_sd": 0.03338019371318727,
+      "fpr_heldout": 0.012382359002380857,
+      "fpr_heldout_sd": 0.003809201796222865,
+      "tpr_all": 0.75,
+      "fpr_all": 0.01240694789081886,
+      "dataset_ref": "feret",
+      "status": "validated",
+      "source": "etichette feret (eyes_covered), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "eyes partly covered"
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "fact": "face_occluded",
+      "method": "labels",
+      "needs_confirmation": false,
+      "n_pos": 188,
+      "n_neg": 1209,
+      "threshold": 94,
+      "splits_used": 20,
+      "threshold_sd": 0.31622776601683794,
+      "tpr_heldout": 0.9956250000000001,
+      "tpr_heldout_sd": 0.019070182877990453,
+      "fpr_heldout": 0.01272043627237501,
+      "fpr_heldout_sd": 0.005498034554700731,
+      "tpr_all": 1.0,
+      "fpr_all": 0.013234077750206782,
+      "dataset_ref": "feret",
+      "status": "validated",
+      "source": "etichette feret (face_occluded), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "face partly occluded"
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "fact": "turned",
+      "method": "labels",
+      "needs_confirmation": false,
+      "n_pos": 4505,
+      "n_neg": 1397,
+      "threshold": 98,
+      "splits_used": 20,
+      "threshold_sd": 0.21794494717703367,
+      "tpr_heldout": 0.9783830952440977,
+      "tpr_heldout_sd": 0.004251953011677045,
+      "fpr_heldout": 0.01323256437855502,
+      "fpr_heldout_sd": 0.0039921582909653065,
+      "tpr_all": 0.9791342952275249,
+      "fpr_all": 0.013600572655690766,
+      "dataset_ref": "feret",
+      "status": "validated",
+      "source": "etichette feret (turned), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "head turned"
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "fact": "strongly_turned",
+      "method": "labels",
+      "needs_confirmation": false,
+      "n_pos": 2872,
+      "n_neg": 3030,
+      "threshold": 66,
+      "splits_used": 20,
+      "threshold_sd": 2.165063509461097,
+      "tpr_heldout": 0.8929598159011733,
+      "tpr_heldout_sd": 0.019871262306873024,
+      "fpr_heldout": 0.10938842087852567,
+      "fpr_heldout_sd": 0.019862524562687323,
+      "tpr_all": 0.8983286908077994,
+      "fpr_all": 0.10693069306930693,
+      "dataset_ref": "feret",
+      "status": "validated",
+      "source": "etichette feret (strongly_turned), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "head strongly turned"
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "fact": "not_neutral",
+      "method": "labels",
+      "needs_confirmation": false,
+      "n_pos": 316,
+      "n_neg": 410,
+      "threshold": 77,
+      "splits_used": 20,
+      "threshold_sd": 9.562818622142741,
+      "tpr_heldout": 0.9927483078498778,
+      "tpr_heldout_sd": 0.006614193138403808,
+      "fpr_heldout": 0.01024390243902439,
+      "fpr_heldout_sd": 0.006881334624227262,
+      "tpr_all": 0.9968354430379747,
+      "fpr_all": 0.007317073170731708,
+      "dataset_ref": "cfd",
+      "status": "validated",
+      "source": "etichette cfd (not_neutral), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "non-neutral expression"
+    },
+    {
+      "component": "MouthClosed",
+      "fact": "mouth_open",
+      "method": "labels",
+      "needs_confirmation": false,
+      "n_pos": 78,
+      "n_neg": 491,
+      "threshold": 94,
+      "splits_used": 20,
+      "threshold_sd": 0.7999999999999999,
+      "tpr_heldout": 0.9917960088691796,
+      "tpr_heldout_sd": 0.024771262966399126,
+      "fpr_heldout": 0.005726605102609206,
+      "fpr_heldout_sd": 0.0037618540480469837,
+      "tpr_all": 1.0,
+      "fpr_all": 0.006109979633401222,
+      "dataset_ref": "cfd",
+      "status": "validated",
+      "source": "etichette cfd (mouth_open), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "mouth open"
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "fact": "not_neutral_tono",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 147,
+      "n_neg": 1705,
+      "threshold": 88,
+      "splits_used": 20,
+      "threshold_sd": 2.4979991993593593,
+      "tpr_heldout": 0.9541016434359362,
+      "tpr_heldout_sd": 0.032716731691596564,
+      "fpr_heldout": 0.0698182389110953,
+      "fpr_heldout_sd": 0.02644685494419595,
+      "tpr_all": 0.9659863945578231,
+      "fpr_all": 0.06979472140762463,
+      "dataset_ref": "tono",
+      "status": "validated",
+      "source": "etichette tono (not_neutral_tono), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "non-neutral expression"
+    },
+    {
+      "component": "EyesOpen",
+      "fact": "eyes_closed",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 145,
+      "n_neg": 1707,
+      "threshold": 96,
+      "splits_used": 20,
+      "threshold_sd": 3.7319565913874184,
+      "tpr_heldout": 0.9964552732663859,
+      "tpr_heldout_sd": 0.006143939514786749,
+      "fpr_heldout": 0.00023309746821143537,
+      "fpr_heldout_sd": 0.00046627563673137795,
+      "tpr_all": 1.0,
+      "fpr_all": 0.0005858230814294083,
+      "dataset_ref": "tono",
+      "status": "validated",
+      "source": "etichette tono (eyes_closed), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "eyes closed"
+    },
+    {
+      "component": "NoHeadCoverings",
+      "fact": "head_covering",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 72,
+      "n_neg": 1780,
+      "threshold": 50,
+      "splits_used": 20,
+      "threshold_sd": 27.174022521518598,
+      "tpr_heldout": 0.9579981615914891,
+      "tpr_heldout_sd": 0.036725636482063125,
+      "fpr_heldout": 0.025145307569923836,
+      "fpr_heldout_sd": 0.01935639123245085,
+      "tpr_all": 0.9722222222222222,
+      "fpr_all": 0.011235955056179775,
+      "dataset_ref": "tono",
+      "status": "validated",
+      "source": "etichette tono (head_covering), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "head covering"
+    },
+    {
+      "component": "Sharpness",
+      "fact": "blurry",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 142,
+      "n_neg": 1710,
+      "threshold": 73,
+      "splits_used": 20,
+      "threshold_sd": 0.6633249580710799,
+      "tpr_heldout": 0.9867177081274144,
+      "tpr_heldout_sd": 0.009405867039151094,
+      "fpr_heldout": 0.07554967610880044,
+      "fpr_heldout_sd": 0.00547944955663651,
+      "tpr_all": 0.9929577464788732,
+      "fpr_all": 0.07543859649122807,
+      "dataset_ref": "tono",
+      "status": "validated",
+      "source": "etichette tono (blurry), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "blurry image"
+    },
+    {
+      "component": "IlluminationUniformity",
+      "fact": "uneven_light",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 37,
+      "n_neg": 1815,
+      "status": "insufficient_data",
+      "source": "meno di 20 esempi per classe/meta'",
+      "issue_phrase": "uneven lighting"
+    },
+    {
+      "component": "OverExposurePrevention",
+      "fact": "bad_exposure",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 150,
+      "n_neg": 1702,
+      "threshold": 100,
+      "splits_used": 20,
+      "threshold_sd": 0.0,
+      "tpr_heldout": 0.16963710686586758,
+      "tpr_heldout_sd": 0.029276951556530775,
+      "fpr_heldout": 0.06916128688955932,
+      "fpr_heldout_sd": 0.005547388291431849,
+      "tpr_all": 0.16666666666666666,
+      "fpr_all": 0.06874265569917744,
+      "dataset_ref": "tono",
+      "status": "weak",
+      "source": "etichette tono (bad_exposure), scelta su meta' dei soggetti, misura sull'altra (x20)",
+      "issue_phrase": "badly exposed image"
+    },
+    {
+      "component": "BackgroundUniformity",
+      "fact": "bad_background",
+      "method": "labels",
+      "needs_confirmation": true,
+      "n_pos": 0,
+      "n_neg": 1852,
+      "status": "no_data",
+      "source": "nessun esempio",
+      "issue_phrase": "non-uniform background"
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "fact": "yaw_graded",
+      "method": "native_graded",
+      "status": "pose_native",
+      "needs_confirmation": false,
+      "tolerance_deg": 5.0,
+      "dataset_ref": "glint",
+      "edges_pos_deg": [
+        11.212872666666668,
+        20.597944000000002
+      ],
+      "edges_neg_deg": [
+        11.212872666666668,
+        20.597944000000002
+      ],
+      "n_tail_pos": 5131,
+      "n_tail_neg": 5428,
+      "candidates": {
+        "glint": 10559,
+        "feret": 4655,
+        "cfd": 5
+      },
+      "scalar_at_tolerance": 99,
+      "scalar_exact": 99.24,
+      "scalar_bin_deg": [
+        4.05,
+        7.03
+      ],
+      "source": "soglia fissa +-5 gradi; dataset con la coda piu' popolata: glint; bordi = terzili di |angolo| oltre soglia (|angolo| unito); None = coda sotto 60 campioni, un solo livello",
+      "issue_phrase": null
+    },
+    {
+      "component": "HeadPosePitchFrontal",
+      "fact": "pitch_graded",
+      "method": "native_graded",
+      "status": "pose_native",
+      "needs_confirmation": false,
+      "tolerance_deg": 5.0,
+      "dataset_ref": "glint",
+      "edges_pos_deg": [
+        8.403858333333334,
+        12.857765333333335
+      ],
+      "edges_neg_deg": [
+        7.235917666666667,
+        10.692653333333336
+      ],
+      "n_tail_pos": 7728,
+      "n_tail_neg": 1410,
+      "candidates": {
+        "glint": 1410,
+        "feret": 1201,
+        "cfd": 7
+      },
+      "scalar_at_tolerance": 99,
+      "scalar_exact": 99.24,
+      "scalar_bin_deg": [
+        4.05,
+        7.03
+      ],
+      "source": "soglia fissa +-5 gradi; dataset con la coda piu' popolata: glint; bordi = terzili di |angolo| oltre soglia (per segno); None = coda sotto 60 campioni, un solo livello",
+      "issue_phrase": null
+    },
+    {
+      "component": "HeadPoseRollFrontal",
+      "fact": "roll_graded",
+      "method": "native_graded",
+      "status": "pose_native",
+      "needs_confirmation": false,
+      "tolerance_deg": 8.0,
+      "dataset_ref": "feret",
+      "edges_pos_deg": [
+        11.753539333333334,
+        24.33578666666667
+      ],
+      "edges_neg_deg": [
+        11.753539333333334,
+        24.33578666666667
+      ],
+      "n_tail_pos": 731,
+      "n_tail_neg": 640,
+      "candidates": {
+        "glint": 208,
+        "feret": 1371,
+        "cfd": 0
+      },
+      "scalar_at_tolerance": 98,
+      "scalar_exact": 98.06,
+      "scalar_bin_deg": [
+        7.03,
+        9.1
+      ],
+      "source": "soglia fissa +-8 gradi; dataset con la coda piu' popolata: feret; bordi = terzili di |angolo| oltre soglia (|angolo| unito); None = coda sotto 60 campioni, un solo livello",
+      "issue_phrase": null
+    },
+    {
+      "component": "UnifiedQualityScore",
+      "fact": "UnifiedQualityScore_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 10.0,
+      "threshold_strong": 5.0,
+      "status": "relative",
+      "n_below_ref": 1333,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.95, feret=0.93, cfd=0.80); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 14 al 2%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "low overall image quality"
+    },
+    {
+      "component": "BackgroundUniformity",
+      "fact": "BackgroundUniformity_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14974,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 25.0,
+      "threshold_strong": 13.0,
+      "status": "relative",
+      "n_below_ref": 1479,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.95, feret=0.81, cfd=0.28); 20/20 fasce occupate, moda 58 al 2%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "non-uniform background"
+    },
+    {
+      "component": "IlluminationUniformity",
+      "fact": "IlluminationUniformity_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 42.0,
+      "status": "relative",
+      "n_below_ref": 1467,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.81, feret=0.81, cfd=0.43); pareggio entro 0.05, vince il piu' numeroso; 19/20 fasce occupate, moda 86 al 3%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "uneven lighting on the face"
+    },
+    {
+      "component": "LuminanceMean",
+      "fact": "LuminanceMean_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 14.0,
+      "threshold_strong": 7.0,
+      "status": "relative",
+      "n_below_ref": 1416,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.85, feret=0.83, cfd=0.79); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 99 al 9%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "image too dark or too bright"
+    },
+    {
+      "component": "LuminanceVariance",
+      "fact": "LuminanceVariance_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 5902,
+      "dataset_ref": "feret",
+      "method": "percentile",
+      "threshold": 36.0,
+      "threshold_strong": 18.0,
+      "status": "relative",
+      "n_below_ref": 587,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.64, feret=0.78, cfd=0.52); 20/20 fasce occupate, moda 100 al 8%; percentili 10 e 3 di feret (relativi)",
+      "issue_phrase": "poorly balanced contrast"
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "fact": "UnderExposurePrevention_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14785,
+      "dataset_ref": "glint",
+      "method": "binary",
+      "threshold": 100.0,
+      "status": "saturated_binary",
+      "n_below_ref": 1050,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.01, feret=0.04, cfd=0.00); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 93%; saturo in alto: scatta con qualsiasi calo",
+      "issue_phrase": "underexposed face"
+    },
+    {
+      "component": "OverExposurePrevention",
+      "fact": "OverExposurePrevention_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14785,
+      "dataset_ref": "glint",
+      "method": "binary",
+      "threshold": 100.0,
+      "status": "saturated_binary",
+      "n_below_ref": 704,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.00, feret=0.03, cfd=0.02); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 95%; saturo in alto: scatta con qualsiasi calo",
+      "issue_phrase": "overexposed face"
+    },
+    {
+      "component": "DynamicRange",
+      "fact": "DynamicRange_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 73.0,
+      "threshold_strong": 64.0,
+      "status": "relative",
+      "n_below_ref": 1450,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.57, feret=0.57, cfd=0.38); pareggio entro 0.05, vince il piu' numeroso; 16/20 fasce occupate, moda 86 al 6%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "low dynamic range"
+    },
+    {
+      "component": "Sharpness",
+      "fact": "Sharpness_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 55.0,
+      "threshold_strong": 17.0,
+      "status": "relative",
+      "n_below_ref": 1458,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.23, feret=0.15, cfd=0.16); 20/20 fasce occupate, moda 100 al 46%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "blurry image"
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "fact": "NoCompressionArtifacts_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "none",
+      "status": "degenerate",
+      "testable": false,
+      "source": "costante a 100 in tutti i dataset del pool (glint=0.00, feret=0.00, cfd=0.00): controlla l'output OFIQ",
+      "issue_phrase": "visible compression artifacts"
+    },
+    {
+      "component": "NaturalColour",
+      "fact": "NaturalColour_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 60.0,
+      "status": "relative",
+      "n_below_ref": 1476,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.11, feret=0.00, cfd=0.00); 20/20 fasce occupate, moda 100 al 71%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "unnatural colours"
+    },
+    {
+      "component": "SingleFacePresent",
+      "fact": "SingleFacePresent_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "binary",
+      "threshold": 100.0,
+      "status": "saturated_binary",
+      "n_below_ref": 84,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.00, feret=0.01, cfd=0.00); pareggio entro 0.05, vince il piu' numeroso; 15/20 fasce occupate, moda 100 al 99%; saturo in alto: scatta con qualsiasi calo",
+      "issue_phrase": "more than one face in the image"
+    },
+    {
+      "component": "EyesOpen",
+      "fact": "EyesOpen_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 5902,
+      "dataset_ref": "feret",
+      "method": "percentile",
+      "threshold": 78.0,
+      "threshold_strong": 59.0,
+      "status": "relative",
+      "n_below_ref": 589,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.08, feret=0.19, cfd=0.01); 16/20 fasce occupate, moda 100 al 48%; percentili 10 e 3 di feret (relativi)",
+      "issue_phrase": "eyes closed"
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "fact": "MouthOcclusionPrevention_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 46.0,
+      "status": "relative",
+      "n_below_ref": 1498,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.04, feret=0.03, cfd=0.00); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 82%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "mouth covered"
+    },
+    {
+      "component": "InterEyeDistance",
+      "fact": "InterEyeDistance_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 5667,
+      "dataset_ref": "feret",
+      "method": "percentile",
+      "threshold": 86.0,
+      "threshold_strong": 68.0,
+      "status": "relative",
+      "n_below_ref": 564,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.15, feret=0.35, cfd=0.00); 17/20 fasce occupate, moda 100 al 13%; percentili 10 e 3 di feret (relativi)",
+      "issue_phrase": "face too small in the image"
+    },
+    {
+      "component": "HeadSize",
+      "fact": "HeadSize_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 15.0,
+      "threshold_strong": 11.0,
+      "status": "relative",
+      "n_below_ref": 1400,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.66, feret=0.57, cfd=0.70); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 26 al 8%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "head size not appropriate"
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "fact": "LeftwardCropOfFace_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "none",
+      "status": "degenerate",
+      "testable": false,
+      "source": "costante a 100 in tutti i dataset del pool (glint=0.00, feret=0.00, cfd=0.00): controlla l'output OFIQ",
+      "issue_phrase": "face too close to the left edge"
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "fact": "RightwardCropOfFace_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "none",
+      "status": "degenerate",
+      "testable": false,
+      "source": "costante a 100 in tutti i dataset del pool (glint=0.00, feret=0.00, cfd=0.00): controlla l'output OFIQ",
+      "issue_phrase": "face too close to the right edge"
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "fact": "MarginAboveTheFace_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 5902,
+      "dataset_ref": "feret",
+      "method": "percentile",
+      "threshold": 8.0,
+      "threshold_strong": 1.0,
+      "status": "relative",
+      "n_below_ref": 562,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.00, feret=0.87, cfd=0.82); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 8%; percentili 10 e 3 di feret (relativi)",
+      "issue_phrase": "too little space above the head"
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "fact": "MarginBelowTheFace_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 5902,
+      "dataset_ref": "feret",
+      "method": "percentile",
+      "threshold": 13.0,
+      "threshold_strong": 4.0,
+      "status": "relative",
+      "n_below_ref": 554,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.00, feret=0.70, cfd=0.38); 20/20 fasce occupate, moda 100 al 18%; percentili 10 e 3 di feret (relativi)",
+      "issue_phrase": "too little space below the chin"
+    },
+    {
+      "component": "NoHeadCoverings",
+      "fact": "NoHeadCoverings_low",
+      "needs_confirmation": false,
+      "n_pos": null,
+      "n_neg": 14986,
+      "dataset_ref": "glint",
+      "method": "percentile",
+      "threshold": 17.0,
+      "threshold_strong": 5.0,
+      "status": "relative",
+      "n_below_ref": 1450,
+      "testable": true,
+      "source": "dataset scelto per punteggio (glint=0.44, feret=0.00, cfd=0.00); 20/20 fasce occupate, moda 100 al 38%; percentili 10 e 3 di glint (relativi)",
+      "issue_phrase": "head covering"
+    }
+  ],
+  "pose": {
+    "yaw": {
+      "component": "HeadPoseYawFrontal",
+      "tolerance_deg": 5.0,
+      "dataset_ref": "glint",
+      "edges_pos_deg": [
+        11.212872666666668,
+        20.597944000000002
+      ],
+      "edges_neg_deg": [
+        11.212872666666668,
+        20.597944000000002
+      ]
+    },
+    "pitch": {
+      "component": "HeadPosePitchFrontal",
+      "tolerance_deg": 5.0,
+      "dataset_ref": "glint",
+      "edges_pos_deg": [
+        8.403858333333334,
+        12.857765333333335
+      ],
+      "edges_neg_deg": [
+        7.235917666666667,
+        10.692653333333336
+      ]
+    },
+    "roll": {
+      "component": "HeadPoseRollFrontal",
+      "tolerance_deg": 8.0,
+      "dataset_ref": "feret",
+      "edges_pos_deg": [
+        11.753539333333334,
+        24.33578666666667
+      ],
+      "edges_neg_deg": [
+        11.753539333333334,
+        24.33578666666667
+      ]
+    }
+  },
+  "ranking": [
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 14.0,
+      "mode_share": 0.01781662885359669,
+      "entropy": 0.9645529396105255,
+      "bins_used": 20,
+      "vmin": 1.0,
+      "vmax": 98.0,
+      "score": 0.9473678578758391
+    },
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 2.0,
+      "mode_share": 0.03405625211792613,
+      "entropy": 0.9583098479322202,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 97.0,
+      "score": 0.925673406143949
+    },
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 71.0,
+      "mode_share": 0.03551912568306011,
+      "entropy": 0.8276048902321219,
+      "bins_used": 16,
+      "vmin": 15.0,
+      "vmax": 94.0,
+      "score": 0.798209088120052
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14974,
+      "mode_value": 58.0,
+      "mode_share": 0.015693869373580874,
+      "entropy": 0.9674417644342517,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.9522588597566739
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5901,
+      "mode_value": 69.0,
+      "mode_share": 0.031859006947974916,
+      "entropy": 0.8385396243030271,
+      "bins_used": 20,
+      "vmin": 2.0,
+      "vmax": 99.0,
+      "score": 0.8118245845862047
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 99.0,
+      "mode_share": 0.21448087431693988,
+      "entropy": 0.3590187649971644,
+      "bins_used": 13,
+      "vmin": 9.0,
+      "vmax": 100.0,
+      "score": 0.2820161063843846
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 86.0,
+      "mode_share": 0.03376484719071133,
+      "entropy": 0.8366625025462956,
+      "bins_used": 19,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.8084127209976217
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5901,
+      "mode_value": 84.0,
+      "mode_share": 0.029147602101338755,
+      "entropy": 0.8343054994215741,
+      "bins_used": 19,
+      "vmin": 0.0,
+      "vmax": 99.0,
+      "score": 0.8099874946934753
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 92.0,
+      "mode_share": 0.1051912568306011,
+      "entropy": 0.48489150370709355,
+      "bins_used": 9,
+      "vmin": 58.0,
+      "vmax": 97.0,
+      "score": 0.4338851570056643
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 99.0,
+      "mode_share": 0.09128519951955158,
+      "entropy": 0.9302888528775118,
+      "bins_used": 20,
+      "vmin": 2.0,
+      "vmax": 100.0,
+      "score": 0.8453672493317734
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 13.0,
+      "mode_share": 0.02846492714334124,
+      "entropy": 0.852584067982666,
+      "bins_used": 20,
+      "vmin": 3.0,
+      "vmax": 100.0,
+      "score": 0.8283153246039658
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 95.0,
+      "mode_share": 0.06147540983606557,
+      "entropy": 0.8421602957925832,
+      "bins_used": 19,
+      "vmin": 8.0,
+      "vmax": 99.0,
+      "score": 0.7903881464610719
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.11357266782330175,
+      "entropy": 0.7241964052355908,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.6419474874649398
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.07878685191460522,
+      "entropy": 0.8467308313402311,
+      "bins_used": 20,
+      "vmin": 2.0,
+      "vmax": 100.0,
+      "score": 0.7800195747198977
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.12568306010928962,
+      "entropy": 0.6000242723615923,
+      "bins_used": 13,
+      "vmin": 38.0,
+      "vmax": 100.0,
+      "score": 0.5246113856713375
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14785,
+      "mode_value": 100.0,
+      "mode_share": 0.928982076428813,
+      "entropy": 0.08389418760357495,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.005957991003297507
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5900,
+      "mode_value": 100.0,
+      "mode_share": 0.8222033898305084,
+      "entropy": 0.2136916240981169,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.03799364638625842
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.9931693989071039,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 96.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14785,
+      "mode_value": 100.0,
+      "mode_share": 0.9523841731484612,
+      "entropy": 0.08742382247425584,
+      "bins_used": 20,
+      "vmin": 1.0,
+      "vmax": 100.0,
+      "score": 0.004162757593633828
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5900,
+      "mode_value": 100.0,
+      "mode_share": 0.7533898305084745,
+      "entropy": 0.11018382859921166,
+      "bins_used": 16,
+      "vmin": 2.0,
+      "vmax": 100.0,
+      "score": 0.027172452646076782
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.5860655737704918,
+      "entropy": 0.04957280987189022,
+      "bins_used": 6,
+      "vmin": 65.0,
+      "vmax": 100.0,
+      "score": 0.020519892610905376
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 86.0,
+      "mode_share": 0.06392633124249299,
+      "entropy": 0.6097682284925832,
+      "bins_used": 16,
+      "vmin": 22.0,
+      "vmax": 100.0,
+      "score": 0.5707879827368181
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 77.0,
+      "mode_share": 0.06489325652321247,
+      "entropy": 0.6142988326524151,
+      "bins_used": 13,
+      "vmin": 33.0,
+      "vmax": 93.0,
+      "score": 0.574434980923192
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 84.0,
+      "mode_share": 0.11885245901639344,
+      "entropy": 0.4310224168382925,
+      "bins_used": 6,
+      "vmin": 66.0,
+      "vmax": 92.0,
+      "score": 0.37979434270587253
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.46069665020685974,
+      "entropy": 0.4347876115827167,
+      "bins_used": 20,
+      "vmin": 3.0,
+      "vmax": 100.0,
+      "score": 0.2344824153751179
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 99.0,
+      "mode_share": 0.2848187055235513,
+      "entropy": 0.2152427556919993,
+      "bins_used": 18,
+      "vmin": 10.0,
+      "vmax": 100.0,
+      "score": 0.15393759264248205
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.383879781420765,
+      "entropy": 0.25669202800978835,
+      "bins_used": 20,
+      "vmin": 1.0,
+      "vmax": 100.0,
+      "score": 0.1581531484049379
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.7146670225543841,
+      "entropy": 0.37427209922977817,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.10679217244805361
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5901,
+      "mode_value": 100.0,
+      "mode_share": 0.9566175224538214,
+      "entropy": 0.05916268924088293,
+      "bins_used": 11,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.002566624037564148
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.9986338797814208,
+      "entropy": 0.0034635323924520314,
+      "bins_used": 2,
+      "vmin": 93.0,
+      "vmax": 100.0,
+      "score": 4.7316016290326426e-06
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.9943947684505539,
+      "entropy": 0.012037644794353673,
+      "bins_used": 15,
+      "vmin": 17.0,
+      "vmax": 100.0,
+      "score": 6.747378638233735e-05
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.9162995594713657,
+      "entropy": 0.12232401786295759,
+      "bins_used": 8,
+      "vmin": 27.0,
+      "vmax": 100.0,
+      "score": 0.010238574182362088
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.9877049180327869,
+      "entropy": 0.028143312337153493,
+      "bins_used": 6,
+      "vmin": 73.0,
+      "vmax": 100.0,
+      "score": 0.00034602433201418113
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.6090350994261311,
+      "entropy": 0.2102148932079302,
+      "bins_used": 16,
+      "vmin": 12.0,
+      "vmax": 100.0,
+      "score": 0.08218664482218489
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.4835648932565232,
+      "entropy": 0.369932341896952,
+      "bins_used": 16,
+      "vmin": 22.0,
+      "vmax": 100.0,
+      "score": 0.19104604847541676
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.8073770491803278,
+      "entropy": 0.027988356895152007,
+      "bins_used": 6,
+      "vmin": 59.0,
+      "vmax": 100.0,
+      "score": 0.005391199893738298
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 97.0,
+      "mode_share": 0.20692646470038703,
+      "entropy": 0.6320794275320063,
+      "bins_used": 20,
+      "vmin": 1.0,
+      "vmax": 97.0,
+      "score": 0.5012854661829638
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 96.0,
+      "mode_share": 0.5699762792273806,
+      "entropy": 0.35903261772293826,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 97.0,
+      "score": 0.15439254215195142
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 96.0,
+      "mode_share": 0.7636612021857924,
+      "entropy": 0.3267609025937866,
+      "bins_used": 11,
+      "vmin": 48.0,
+      "vmax": 97.0,
+      "score": 0.07722627889170093
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14985,
+      "mode_value": 100.0,
+      "mode_share": 0.7384050717384051,
+      "entropy": 0.2872542379022912,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.07514425175688899
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5667,
+      "mode_value": 100.0,
+      "mode_share": 0.48950061761072877,
+      "entropy": 0.4176234127172462,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.21319649426345388
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.8249699719738423,
+      "entropy": 0.2493375508573349,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.04364155851453286
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.7948153168417486,
+      "entropy": 0.16391481233249644,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.033632808833387526
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.9986338797814208,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 97.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 97.0,
+      "mode_share": 0.0851461363939677,
+      "entropy": 0.7122092547038602,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.6515673883617992
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 99.0,
+      "mode_share": 0.1668925787868519,
+      "entropy": 0.41226867693090075,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.3434640942848592
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.7814207650273224,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 96.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14985,
+      "mode_value": 15.0,
+      "mode_share": 0.2920920920920921,
+      "entropy": 0.21430564251814144,
+      "bins_used": 12,
+      "vmin": 9.0,
+      "vmax": 98.0,
+      "score": 0.1517086590478775
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5667,
+      "mode_value": 100.0,
+      "mode_share": 0.13463913887418388,
+      "entropy": 0.40305263145277387,
+      "bins_used": 17,
+      "vmin": 9.0,
+      "vmax": 100.0,
+      "score": 0.3487859722329986
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 26.0,
+      "mode_share": 0.08194314693714133,
+      "entropy": 0.71695451800462,
+      "bins_used": 20,
+      "vmin": 2.0,
+      "vmax": 99.0,
+      "score": 0.65820500858852
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 6.0,
+      "mode_share": 0.07234835648932565,
+      "entropy": 0.6154259900222507,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.5709009311033247
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 16.0,
+      "mode_share": 0.05191256830601093,
+      "entropy": 0.7336733500355963,
+      "bins_used": 16,
+      "vmin": 8.0,
+      "vmax": 82.0,
+      "score": 0.6955864821375736
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.9988139613690274,
+      "entropy": 0.002738172578595261,
+      "bins_used": 6,
+      "vmin": 26.0,
+      "vmax": 100.0,
+      "score": 3.2475784564837073e-06
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.9994916977295832,
+      "entropy": 0.0005476536880887607,
+      "bins_used": 2,
+      "vmin": 4.0,
+      "vmax": 100.0,
+      "score": 2.783736130576295e-07
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 1.0,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 100.0,
+      "vmax": 100.0,
+      "score": 0.0
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 1.0,
+      "mode_share": 0.520085413052182,
+      "entropy": 0.006545686227308423,
+      "bins_used": 5,
+      "vmin": 0.0,
+      "vmax": 37.0,
+      "score": 0.003141370302068743
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.07844798373432735,
+      "entropy": 0.9404509286599606,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.866674449505511
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 11.0,
+      "mode_share": 0.03551912568306011,
+      "entropy": 0.8547725569107256,
+      "bins_used": 19,
+      "vmin": 3.0,
+      "vmax": 96.0,
+      "score": 0.8244117830313828
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 0.0,
+      "mode_share": 0.9997998131589484,
+      "entropy": 0.0,
+      "bins_used": 1,
+      "vmin": 0.0,
+      "vmax": 1.0,
+      "score": 0.0
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.18112504235852253,
+      "entropy": 0.8533466591599275,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.6987842093730819
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 3.0,
+      "mode_share": 0.12978142076502733,
+      "entropy": 0.4406313901217892,
+      "bins_used": 9,
+      "vmin": 0.0,
+      "vmax": 67.0,
+      "score": 0.3834456222781144
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 14.0,
+      "mode_share": 0.031295876151074334,
+      "entropy": 0.943392282308121,
+      "bins_used": 19,
+      "vmin": 7.0,
+      "vmax": 99.0,
+      "score": 0.9138679942791267
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 98.0,
+      "mode_share": 0.0645543883429346,
+      "entropy": 0.8183457644394083,
+      "bins_used": 19,
+      "vmin": 6.0,
+      "vmax": 99.0,
+      "score": 0.7655179541629911
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 99.0,
+      "mode_share": 0.20491803278688525,
+      "entropy": 0.47894620286143647,
+      "bins_used": 17,
+      "vmin": 8.0,
+      "vmax": 99.0,
+      "score": 0.3808014891603224
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "glint",
+      "eligible": true,
+      "n": 14986,
+      "mode_value": 100.0,
+      "mode_share": 0.375550513812892,
+      "entropy": 0.709485774860353,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.4430380275686096
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "feret",
+      "eligible": true,
+      "n": 5902,
+      "mode_value": 100.0,
+      "mode_share": 0.9635716706201287,
+      "entropy": 0.06531491187604724,
+      "bins_used": 20,
+      "vmin": 0.0,
+      "vmax": 100.0,
+      "score": 0.002379313123237915
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "cfd",
+      "eligible": true,
+      "n": 732,
+      "mode_value": 100.0,
+      "mode_share": 0.9890710382513661,
+      "entropy": 0.01926884517125805,
+      "bins_used": 5,
+      "vmin": 3.0,
+      "vmax": 100.0,
+      "score": 0.0002105884718170281
+    }
+  ],
+  "mapping_check": [
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnifiedQualityScore",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "feret",
+      "n": 11324,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "glint",
+      "n": 29939,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "BackgroundUniformity",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "feret",
+      "n": 11325,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "IlluminationUniformity",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LuminanceMean",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 2.0,
+      "frac_within_1": 0.9993
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 2.0,
+      "frac_within_1": 0.9993
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 2.0,
+      "frac_within_1": 0.9996
+    },
+    {
+      "component": "LuminanceVariance",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "feret",
+      "n": 11323,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "glint",
+      "n": 29540,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "OverExposurePrevention",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "feret",
+      "n": 11323,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "glint",
+      "n": 29540,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "UnderExposurePrevention",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "DynamicRange",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "Sharpness",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoCompressionArtifacts",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "feret",
+      "n": 11325,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NaturalColour",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "SingleFacePresent",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesOpen",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthClosed",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "feret",
+      "n": 10841,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "glint",
+      "n": 29969,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "EyesVisible",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MouthOcclusionPrevention",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "FaceOcclusionPrevention",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "feret",
+      "n": 10841,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "glint",
+      "n": 29969,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "InterEyeDistance",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadSize",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "LeftwardCropOfFace",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "RightwardCropOfFace",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginAboveTheFace",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "MarginBelowTheFace",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseYawFrontal",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPosePitchFrontal",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPosePitchFrontal",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPosePitchFrontal",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPosePitchFrontal",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseRollFrontal",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseRollFrontal",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseRollFrontal",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "HeadPoseRollFrontal",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "ExpressionNeutrality",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "cfd",
+      "n": 1441,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "feret",
+      "n": 11326,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "glint",
+      "n": 29970,
+      "max_abs_diff": 1.0,
+      "frac_within_1": 1.0
+    },
+    {
+      "component": "NoHeadCoverings",
+      "dataset": "tono",
+      "n": 3791,
+      "max_abs_diff": 0.0,
+      "frac_within_1": 1.0
+    }
+  ]
+}
