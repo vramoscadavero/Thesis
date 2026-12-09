@@ -23,6 +23,7 @@ modelli = [
 SERVER_URL = "http://127.0.0.1:18080"
 
 results_dir = Path("./outputs/LLM/glint")
+soglie_path = Path("./outputs/soglie/soglie_v3.json")
 results_dir.mkdir(parents=True, exist_ok=True)
 
 def chiama_modello_testo(prompt):
@@ -47,7 +48,7 @@ def chiama_modello_testo(prompt):
 
 def main():
     dataset = genera_prompt("data/glint/ofiq_glint_10003.csv", 
-                            soglie_path="/Users/vramoscadavero/unibo/Thesis/outputs/soglie/soglie_v3.json",
+                            soglie_path=soglie_path,
                             out_dir=results_dir)
 
     csv_path = results_dir / f"risultati_llm_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"

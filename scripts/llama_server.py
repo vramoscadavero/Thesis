@@ -7,7 +7,7 @@ import os
 
 
 LLAMA_BIN = str(Path.home() / ".local" / "bin" / "llama")
-GPU_ID = "0"
+GPU_ID = "1"
 
 def avvia_server(repo, quant, output_dir):
     comando = [LLAMA_BIN, "serve", "-hf", f"{repo}:{quant}",
