@@ -9,9 +9,10 @@ from genera_soglie import read_many
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# fatto -> (frase difetto, frase aspetto positivo)
 FACTS = {
     "eyes_closed": ("eyes closed", "eyes open"),
-    "face_occluded": ("face partly covered (for example by glasses)", "face unobstructed"),
+    "face_occluded": ("face partly covered", "face unobstructed"),
     "eyes_covered": ("eyes partly covered", "eyes clearly visible"),
     "head_covering": ("head covering present", "no head covering"),
     "not_neutral": ("non-neutral expression", "neutral expression"),
@@ -23,12 +24,14 @@ FACTS = {
     "bad_background": ("non-uniform background", "uniform background"),
 }
 
+# gravita' decrescente: decide quali fatti restano quando sono troppi
 PRIORITY = ["eyes_closed", "face_occluded", "eyes_covered", "head_covering", "not_neutral", "mouth_open",
             "blurry", "bad_exposure", "uneven_light", "bad_background"]
 
+# fatti che restano anche con la testa molto girata
 ROBUST = {"head_covering", "not_neutral", "not_neutral_tono", "mouth_open", "blurry", "bad_exposure",
           "uneven_light", "bad_background"}
-POSE_DEFAULT = {"turned": 98, "strongly_turned": 65}  
+POSE_DEFAULT = {"turned": 98, "strongly_turned": 65}   # usati solo se mancano nel JSON
 
 
 def load_facts(soglie_path, include_status=("validated",), include_unconfirmed=False):
@@ -61,7 +64,7 @@ def pose_level(yaw, pose):
 
 def build_facts(row, facts, pose, max_issues, max_good):
     level = pose_level(row.get("HeadPoseYawFrontal.scalar"), pose)
-    issues, good = [], []                      
+    issues, good = [], []
     if level == "strong":
         issues_txt = ["head strongly turned (not facing the camera)"]
     elif level == "mild":
@@ -91,7 +94,8 @@ def build_facts(row, facts, pose, max_issues, max_good):
 def build_prompt(issues, good):
     return ("Describe a passport-style face photo in at most 2 sentences (max 45 words), using ONLY the facts "
             "below. Do not mention numbers, and do not infer identity, age, gender, emotion or any detail that "
-            "is not listed."
+            "is not listed. Do not name objects (such as glasses, hats or masks) unless they are listed. "
+            "If Issues is none, say that no problems were detected among the checked aspects.\n"
             f"Issues: {'; '.join(issues) or 'none'}.\n"
             f"Good aspects: {'; '.join(good) or 'none'}.")
 
@@ -128,10 +132,9 @@ def _build(ofiq_paths, soglie_path, max_issues, max_good, split_fn, include_stat
     facts, pose = load_facts(soglie_path, include_status, include_unconfirmed)
     df = read_many(ofiq_paths)
     scal = ["Filename"] + [c for c in df.columns if c.endswith(".scalar")]
-    paths, rows = [], []
+    rows = []
     for row in df.select(scal).iter_rows(named=True):
         i_txt, g_txt, i_f, g_f, level = build_facts(row, facts, pose, max_issues, max_good)
-        paths.append(row["Filename"])
         rows.append({"path": row["Filename"], "file": Path(row["Filename"]).name,
                      "issues": "; ".join(i_txt) or "none", "good": "; ".join(g_txt) or "none",
                      "issues_list": json.dumps(i_txt), "good_list": json.dumps(g_txt),

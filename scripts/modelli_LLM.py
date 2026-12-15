@@ -9,13 +9,13 @@ from llama_server import avvia_server, wait_server, ferma_server
 from genera_prompt import genera_prompt
 
 modelli = [
-    {"label": "LFM2-1.2B",   "repo": "LiquidAI/LFM2-1.2B-GGUF",                    "quant": "Q4_K_M"},
+    #{"label": "LFM2-1.2B",   "repo": "LiquidAI/LFM2-1.2B-GGUF",                    "quant": "Q4_K_M"},
     {"label": "Gemma-3-1B",  "repo": "ggml-org/gemma-3-1b-it-GGUF",                "quant": "Q4_K_M"},
     {"label": "Qwen3-4B",    "repo": "Qwen/Qwen3-4B-GGUF",                         "quant": "Q4_K_M"},
     {"label": "Phi-4-mini",  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF", "quant": "Q4_K_M"},
     {"label": "Gemma-3-4B",  "repo": "ggml-org/gemma-3-4b-it-GGUF",                "quant": "Q4_K_M"},
     {"label": "Qwen3-8B",    "repo": "Qwen/Qwen3-8B-GGUF",                         "quant": "Q4_K_M"},
-    {"label": "Llama-3.1-8B", "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "quant": "Q4_K_M"},
+    #{"label": "Llama-3.1-8B", "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "quant": "Q4_K_M"},
 ]
 
 # provare con un batch di immagini circa sulle 200-300
