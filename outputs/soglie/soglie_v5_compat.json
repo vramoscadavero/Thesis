@@ -1,0 +1,310 @@
+{
+  "FaceOcclusionPrevention": {
+    "method": "binary",
+    "thresholds": [
+      94.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "etichette feret (face_occluded), scelta su meta' dei soggetti, misura sull'altra (x20)",
+    "status": "validated",
+    "dataset": "feret",
+    "n": 1898
+  },
+  "ExpressionNeutrality": {
+    "method": "binary",
+    "thresholds": [
+      76.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "etichette cfd (not_neutral), scelta su meta' dei soggetti, misura sull'altra (x20)",
+    "status": "validated",
+    "dataset": "cfd",
+    "n": 981
+  },
+  "MouthClosed": {
+    "method": "binary",
+    "thresholds": [
+      94.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "etichette cfd (mouth_open), scelta su meta' dei soggetti, misura sull'altra (x20)",
+    "status": "validated",
+    "dataset": "cfd",
+    "n": 779
+  },
+  "UnifiedQualityScore": {
+    "method": "binary",
+    "thresholds": [
+      10.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.95, feret=0.92, cfd=0.79); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 13 al 2%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "BackgroundUniformity": {
+    "method": "binary",
+    "thresholds": [
+      25.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.95, feret=0.82, cfd=0.28); 20/20 fasce occupate, moda 58 al 2%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20959
+  },
+  "IlluminationUniformity": {
+    "method": "binary",
+    "thresholds": [
+      43.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.81, feret=0.81, cfd=0.43); pareggio entro 0.05, vince il piu' numeroso; 19/20 fasce occupate, moda 86 al 3%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "LuminanceMean": {
+    "method": "binary",
+    "thresholds": [
+      14.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.84, feret=0.83, cfd=0.80); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 99 al 9%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "LuminanceVariance": {
+    "method": "binary",
+    "thresholds": [
+      35.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.64, feret=0.78, cfd=0.51); 20/20 fasce occupate, moda 100 al 8%; percentili 10 e 3 di feret (relativi)",
+    "status": "relative",
+    "dataset": "feret",
+    "n": 7913
+  },
+  "UnderExposurePrevention": {
+    "method": "binary",
+    "thresholds": [
+      100.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.01, feret=0.04, cfd=0.00); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 93%; saturo in alto: scatta con qualsiasi calo",
+    "status": "saturated_binary",
+    "dataset": "glint",
+    "n": 20676
+  },
+  "OverExposurePrevention": {
+    "method": "binary",
+    "thresholds": [
+      100.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.00, feret=0.03, cfd=0.02); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 95%; saturo in alto: scatta con qualsiasi calo",
+    "status": "saturated_binary",
+    "dataset": "glint",
+    "n": 20676
+  },
+  "DynamicRange": {
+    "method": "binary",
+    "thresholds": [
+      73.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.57, feret=0.59, cfd=0.38); pareggio entro 0.05, vince il piu' numeroso; 16/20 fasce occupate, moda 86 al 6%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "Sharpness": {
+    "method": "binary",
+    "thresholds": [
+      55.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.23, feret=0.17, cfd=0.15); 20/20 fasce occupate, moda 100 al 46%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "NaturalColour": {
+    "method": "binary",
+    "thresholds": [
+      62.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.11, feret=0.00, cfd=0.00); 20/20 fasce occupate, moda 100 al 72%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "SingleFacePresent": {
+    "method": "binary",
+    "thresholds": [
+      100.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.00, feret=0.01, cfd=0.00); pareggio entro 0.05, vince il piu' numeroso; 16/20 fasce occupate, moda 100 al 99%; saturo in alto: scatta con qualsiasi calo",
+    "status": "saturated_binary",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "EyesOpen": {
+    "method": "binary",
+    "thresholds": [
+      77.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.08, feret=0.19, cfd=0.00); 16/20 fasce occupate, moda 100 al 47%; percentili 10 e 3 di feret (relativi)",
+    "status": "relative",
+    "dataset": "feret",
+    "n": 7913
+  },
+  "EyesVisible": {
+    "method": "binary",
+    "thresholds": [
+      83.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.08, feret=0.21, cfd=0.00); 20/20 fasce occupate, moda 100 al 50%; percentili 10 e 3 di feret (relativi)",
+    "status": "relative",
+    "dataset": "feret",
+    "n": 7592
+  },
+  "MouthOcclusionPrevention": {
+    "method": "binary",
+    "thresholds": [
+      46.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.04, feret=0.03, cfd=0.00); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 83%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "InterEyeDistance": {
+    "method": "binary",
+    "thresholds": [
+      85.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.15, feret=0.36, cfd=0.00); 17/20 fasce occupate, moda 100 al 13%; percentili 10 e 3 di feret (relativi)",
+    "status": "relative",
+    "dataset": "feret",
+    "n": 7592
+  },
+  "HeadSize": {
+    "method": "binary",
+    "thresholds": [
+      15.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.66, feret=0.56, cfd=0.71); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 26 al 8%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  },
+  "MarginAboveTheFace": {
+    "method": "binary",
+    "thresholds": [
+      9.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.00, feret=0.86, cfd=0.82); pareggio entro 0.05, vince il piu' numeroso; 20/20 fasce occupate, moda 100 al 8%; percentili 10 e 3 di feret (relativi)",
+    "status": "relative",
+    "dataset": "feret",
+    "n": 7913
+  },
+  "MarginBelowTheFace": {
+    "method": "binary",
+    "thresholds": [
+      14.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.00, feret=0.68, cfd=0.37); 20/20 fasce occupate, moda 100 al 19%; percentili 10 e 3 di feret (relativi)",
+    "status": "relative",
+    "dataset": "feret",
+    "n": 7913
+  },
+  "NoHeadCoverings": {
+    "method": "binary",
+    "thresholds": [
+      17.0
+    ],
+    "names": [
+      "very_low",
+      "high"
+    ],
+    "source": "dataset scelto per punteggio (glint=0.44, feret=0.00, cfd=0.00); 20/20 fasce occupate, moda 100 al 38%; percentili 10 e 3 di glint (relativi)",
+    "status": "relative",
+    "dataset": "glint",
+    "n": 20978
+  }
+}

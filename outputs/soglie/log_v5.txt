@@ -1,0 +1,440 @@
+attenzione: data/tono/ofiq_tono_completo.csv: 3791 Filename contengono ',' (letti con il formato 'Filename + numeri')
+immagini per dataset: {'feret': 11336, 'tono': 3791, 'cfd': 1441, 'glint': 30000}
+
+CONTROLLO MAPPATURE (formule del report OFIQ): 112/112 coppie componente-dataset coerenti
+calibrazione: {'glint': 21000, 'feret': 7920, 'cfd': 987, 'tono': 2624} | test: {'glint': 9000, 'cfd': 454, 'tono': 1167, 'feret': 3416}
+immagini di test: outputs/soglie/soglie_v5_test_stems.txt
+
+SOGLIE
+shape: (40, 11)
+┌────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┬────────┐
+│ compon ┆ fact   ┆ datase ┆ thresh ┆ thresh ┆ status ┆ testab ┆ n_belo ┆ tpr_he ┆ fpr_he ┆ needs_ │
+│ ent    ┆ ---    ┆ t_ref  ┆ old    ┆ old_st ┆ ---    ┆ le     ┆ w_ref  ┆ ldout  ┆ ldout  ┆ confir │
+│ ---    ┆ str    ┆ ---    ┆ ---    ┆ rong   ┆ str    ┆ ---    ┆ ---    ┆ ---    ┆ ---    ┆ mation │
+│ str    ┆        ┆ str    ┆ f64    ┆ ---    ┆        ┆ bool   ┆ i64    ┆ f64    ┆ f64    ┆ ---    │
+│        ┆        ┆        ┆        ┆ f64    ┆        ┆        ┆        ┆        ┆        ┆ bool   │
+╞════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╪════════╡
+│ EyesVi ┆ eyes_c ┆ feret  ┆ 100.0  ┆ null   ┆ weak   ┆ null   ┆ null   ┆ 0.6942 ┆ 0.0123 ┆ false  │
+│ sible  ┆ overed ┆        ┆        ┆        ┆        ┆        ┆        ┆ 64     ┆ 15     ┆        │
+│ FaceOc ┆ face_o ┆ feret  ┆ 94.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 1.0    ┆ 0.0153 ┆ false  │
+│ clusio ┆ cclude ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆        ┆ 64     ┆        │
+│ nPreve ┆ d      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ ntion  ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ HeadPo ┆ turned ┆ feret  ┆ 98.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9797 ┆ 0.0152 ┆ false  │
+│ seYawF ┆        ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 36     ┆ 63     ┆        │
+│ rontal ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ HeadPo ┆ strong ┆ feret  ┆ 67.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9032 ┆ 0.1191 ┆ false  │
+│ seYawF ┆ ly_tur ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 98     ┆ 87     ┆        │
+│ rontal ┆ ned    ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Expres ┆ not_ne ┆ cfd    ┆ 76.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9946 ┆ 0.0041 ┆ false  │
+│ sionNe ┆ utral  ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 2      ┆ 67     ┆        │
+│ utrali ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ ty     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ MouthC ┆ mouth_ ┆ cfd    ┆ 94.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9935 ┆ 0.0066 ┆ false  │
+│ losed  ┆ open   ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 42     ┆ 41     ┆        │
+│ Expres ┆ not_ne ┆ tono   ┆ 88.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9462 ┆ 0.0578 ┆ true   │
+│ sionNe ┆ utral_ ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 43     ┆        ┆        │
+│ utrali ┆ tono   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ ty     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ EyesOp ┆ eyes_c ┆ tono   ┆ 89.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9935 ┆ 0.0001 ┆ true   │
+│ en     ┆ losed  ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 05     ┆ 21     ┆        │
+│ NoHead ┆ head_c ┆ tono   ┆ 47.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9759 ┆ 0.0096 ┆ true   │
+│ Coveri ┆ overin ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 94     ┆ 06     ┆        │
+│ ngs    ┆ g      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Sharpn ┆ blurry ┆ tono   ┆ 73.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9820 ┆ 0.0779 ┆ true   │
+│ ess    ┆        ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 42     ┆ 58     ┆        │
+│ EyesVi ┆ eyes_c ┆ tono   ┆ 50.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 1.0    ┆ 0.0    ┆ true   │
+│ sible  ┆ overed ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆        ┆        ┆        │
+│        ┆ _sun   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ OverEx ┆ overex ┆ tono   ┆ 91.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.8565 ┆ 0.0123 ┆ true   │
+│ posure ┆ posed  ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 02     ┆ 28     ┆        │
+│ Preven ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ tion   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Lumina ┆ bad_ex ┆ tono   ┆ 25.0   ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.5144 ┆ 0.0029 ┆ true   │
+│ nceMea ┆ posure ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 83     ┆ 6      ┆        │
+│ n      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Natura ┆ unnatu ┆ tono   ┆ 100.0  ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.7875 ┆ 0.0049 ┆ true   │
+│ lColou ┆ ral_co ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 37     ┆ 62     ┆        │
+│ r      ┆ lour   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Margin ┆ too_cl ┆ tono   ┆ 2.0    ┆ null   ┆ valida ┆ null   ┆ null   ┆ 0.9797 ┆ 0.0294 ┆ true   │
+│ AboveT ┆ ose_to ┆        ┆        ┆        ┆ ted    ┆        ┆        ┆ 77     ┆ 11     ┆        │
+│ heFace ┆ p      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ HeadPo ┆ yaw_gr ┆ glint  ┆ null   ┆ null   ┆ pose_n ┆ null   ┆ null   ┆ null   ┆ null   ┆ false  │
+│ seYawF ┆ aded   ┆        ┆        ┆        ┆ ative  ┆        ┆        ┆        ┆        ┆        │
+│ rontal ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ HeadPo ┆ pitch_ ┆ glint  ┆ null   ┆ null   ┆ pose_n ┆ null   ┆ null   ┆ null   ┆ null   ┆ false  │
+│ sePitc ┆ graded ┆        ┆        ┆        ┆ ative  ┆        ┆        ┆        ┆        ┆        │
+│ hFront ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ al     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ HeadPo ┆ roll_g ┆ feret  ┆ null   ┆ null   ┆ pose_n ┆ null   ┆ null   ┆ null   ┆ null   ┆ false  │
+│ seRoll ┆ raded  ┆        ┆        ┆        ┆ ative  ┆        ┆        ┆        ┆        ┆        │
+│ Fronta ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ l      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Unifie ┆ Unifie ┆ glint  ┆ 10.0   ┆ 5.0    ┆ relati ┆ true   ┆ 1895   ┆ null   ┆ null   ┆ false  │
+│ dQuali ┆ dQuali ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ tyScor ┆ tyScor ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ e      ┆ e_low  ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Backgr ┆ Backgr ┆ glint  ┆ 25.0   ┆ 13.0   ┆ relati ┆ true   ┆ 2086   ┆ null   ┆ null   ┆ false  │
+│ oundUn ┆ oundUn ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ iformi ┆ iformi ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ ty     ┆ ty_low ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Illumi ┆ Illumi ┆ glint  ┆ 43.0   ┆ null   ┆ relati ┆ true   ┆ 2095   ┆ null   ┆ null   ┆ false  │
+│ nation ┆ nation ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ Unifor ┆ Unifor ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ mity   ┆ mity_l ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ ow     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Lumina ┆ Lumina ┆ glint  ┆ 14.0   ┆ 7.0    ┆ relati ┆ true   ┆ 2013   ┆ null   ┆ null   ┆ false  │
+│ nceMea ┆ nceMea ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ n      ┆ n_low  ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Lumina ┆ Lumina ┆ feret  ┆ 35.0   ┆ 16.0   ┆ relati ┆ true   ┆ 790    ┆ null   ┆ null   ┆ false  │
+│ nceVar ┆ nceVar ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ iance  ┆ iance_ ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ low    ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ UnderE ┆ UnderE ┆ glint  ┆ 100.0  ┆ null   ┆ satura ┆ true   ┆ 1525   ┆ null   ┆ null   ┆ false  │
+│ xposur ┆ xposur ┆        ┆        ┆        ┆ ted_bi ┆        ┆        ┆        ┆        ┆        │
+│ ePreve ┆ ePreve ┆        ┆        ┆        ┆ nary   ┆        ┆        ┆        ┆        ┆        │
+│ ntion  ┆ ntion_ ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ low    ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ OverEx ┆ OverEx ┆ glint  ┆ 100.0  ┆ null   ┆ satura ┆ true   ┆ 985    ┆ null   ┆ null   ┆ false  │
+│ posure ┆ posure ┆        ┆        ┆        ┆ ted_bi ┆        ┆        ┆        ┆        ┆        │
+│ Preven ┆ Preven ┆        ┆        ┆        ┆ nary   ┆        ┆        ┆        ┆        ┆        │
+│ tion   ┆ tion_l ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ ow     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Dynami ┆ Dynami ┆ glint  ┆ 73.0   ┆ 64.0   ┆ relati ┆ true   ┆ 2045   ┆ null   ┆ null   ┆ false  │
+│ cRange ┆ cRange ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│        ┆ _low   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Sharpn ┆ Sharpn ┆ glint  ┆ 55.0   ┆ 17.0   ┆ relati ┆ true   ┆ 2063   ┆ null   ┆ null   ┆ false  │
+│ ess    ┆ ess_lo ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│        ┆ w      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ NoComp ┆ NoComp ┆ glint  ┆ null   ┆ null   ┆ degene ┆ false  ┆ null   ┆ null   ┆ null   ┆ false  │
+│ ressio ┆ ressio ┆        ┆        ┆        ┆ rate   ┆        ┆        ┆        ┆        ┆        │
+│ nArtif ┆ nArtif ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ acts   ┆ acts_l ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ ow     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Natura ┆ Natura ┆ glint  ┆ 62.0   ┆ null   ┆ relati ┆ true   ┆ 2093   ┆ null   ┆ null   ┆ false  │
+│ lColou ┆ lColou ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ r      ┆ r_low  ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Single ┆ Single ┆ glint  ┆ 100.0  ┆ null   ┆ satura ┆ true   ┆ 109    ┆ null   ┆ null   ┆ false  │
+│ FacePr ┆ FacePr ┆        ┆        ┆        ┆ ted_bi ┆        ┆        ┆        ┆        ┆        │
+│ esent  ┆ esent_ ┆        ┆        ┆        ┆ nary   ┆        ┆        ┆        ┆        ┆        │
+│        ┆ low    ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ EyesOp ┆ EyesOp ┆ feret  ┆ 77.0   ┆ 58.0   ┆ relati ┆ true   ┆ 763    ┆ null   ┆ null   ┆ false  │
+│ en     ┆ en_low ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ EyesVi ┆ EyesVi ┆ feret  ┆ 83.0   ┆ 55.0   ┆ relati ┆ true   ┆ 755    ┆ null   ┆ null   ┆ false  │
+│ sible  ┆ sible_ ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│        ┆ low    ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ MouthO ┆ MouthO ┆ glint  ┆ 46.0   ┆ null   ┆ relati ┆ true   ┆ 2096   ┆ null   ┆ null   ┆ false  │
+│ cclusi ┆ cclusi ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ onPrev ┆ onPrev ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ ention ┆ ention ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ _low   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ InterE ┆ InterE ┆ feret  ┆ 85.0   ┆ 67.0   ┆ relati ┆ true   ┆ 736    ┆ null   ┆ null   ┆ false  │
+│ yeDist ┆ yeDist ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ ance   ┆ ance_l ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ ow     ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ HeadSi ┆ HeadSi ┆ glint  ┆ 15.0   ┆ 11.0   ┆ relati ┆ true   ┆ 1973   ┆ null   ┆ null   ┆ false  │
+│ ze     ┆ ze_low ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ Leftwa ┆ Leftwa ┆ glint  ┆ null   ┆ null   ┆ degene ┆ false  ┆ null   ┆ null   ┆ null   ┆ false  │
+│ rdCrop ┆ rdCrop ┆        ┆        ┆        ┆ rate   ┆        ┆        ┆        ┆        ┆        │
+│ OfFace ┆ OfFace ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ _low   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Rightw ┆ Rightw ┆ glint  ┆ null   ┆ null   ┆ degene ┆ false  ┆ null   ┆ null   ┆ null   ┆ false  │
+│ ardCro ┆ ardCro ┆        ┆        ┆        ┆ rate   ┆        ┆        ┆        ┆        ┆        │
+│ pOfFac ┆ pOfFac ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ e      ┆ e_low  ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Margin ┆ Margin ┆ feret  ┆ 9.0    ┆ 1.0    ┆ relati ┆ true   ┆ 790    ┆ null   ┆ null   ┆ false  │
+│ AboveT ┆ AboveT ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ heFace ┆ heFace ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ _low   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ Margin ┆ Margin ┆ feret  ┆ 14.0   ┆ 4.0    ┆ relati ┆ true   ┆ 778    ┆ null   ┆ null   ┆ false  │
+│ BelowT ┆ BelowT ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ heFace ┆ heFace ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ _low   ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│ NoHead ┆ NoHead ┆ glint  ┆ 17.0   ┆ 5.0    ┆ relati ┆ true   ┆ 2018   ┆ null   ┆ null   ┆ false  │
+│ Coveri ┆ Coveri ┆        ┆        ┆        ┆ ve     ┆        ┆        ┆        ┆        ┆        │
+│ ngs    ┆ ngs_lo ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+│        ┆ w      ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        ┆        │
+└────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+
+TONO: i 3 componenti migliori per cartella (J = TPR - FPR sulla meta' non usata; ok = TPR e FPR nei limiti)
+shape: (48, 9)
+┌────────┬─────────────────────────┬───────┬───────┬───────────┬───────┬───────┬───────┬───────┐
+│ folder ┆ component               ┆ n_pos ┆ n_neg ┆ threshold ┆ tpr   ┆ fpr   ┆ j     ┆ ok    │
+│ ---    ┆ ---                     ┆ ---   ┆ ---   ┆ ---       ┆ ---   ┆ ---   ┆ ---   ┆ ---   │
+│ str    ┆ str                     ┆ i64   ┆ i64   ┆ i64       ┆ f64   ┆ f64   ┆ f64   ┆ bool  │
+╞════════╪═════════════════════════╪═══════╪═══════╪═══════════╪═══════╪═══════╪═══════╪═══════╡
+│ cap    ┆ NoHeadCoverings         ┆ 111   ┆ 2513  ┆ 47        ┆ 0.976 ┆ 0.01  ┆ 0.966 ┆ true  │
+│ cap    ┆ UnifiedQualityScore     ┆ 111   ┆ 2513  ┆ 72        ┆ 0.808 ┆ 0.554 ┆ 0.254 ┆ false │
+│ cap    ┆ BackgroundUniformity    ┆ 111   ┆ 2513  ┆ 88        ┆ 0.763 ┆ 0.651 ┆ 0.112 ┆ false │
+│ ce     ┆ EyesOpen                ┆ 110   ┆ 2514  ┆ 87        ┆ 0.988 ┆ 0.036 ┆ 0.952 ┆ true  │
+│ ce     ┆ ExpressionNeutrality    ┆ 110   ┆ 2514  ┆ 96        ┆ 0.887 ┆ 0.376 ┆ 0.511 ┆ false │
+│ ce     ┆ Sharpness               ┆ 110   ┆ 2514  ┆ 99        ┆ 0.75  ┆ 0.361 ┆ 0.389 ┆ false │
+│ ceg    ┆ EyesOpen                ┆ 90    ┆ 2534  ┆ 68        ┆ 0.971 ┆ 0.039 ┆ 0.932 ┆ true  │
+│ ceg    ┆ FaceOcclusionPrevention ┆ 90    ┆ 2534  ┆ 96        ┆ 0.892 ┆ 0.255 ┆ 0.637 ┆ false │
+│ ceg    ┆ ExpressionNeutrality    ┆ 90    ┆ 2534  ┆ 97        ┆ 0.901 ┆ 0.447 ┆ 0.454 ┆ false │
+│ expos  ┆ DynamicRange            ┆ 212   ┆ 2412  ┆ 91        ┆ 0.766 ┆ 0.156 ┆ 0.61  ┆ true  │
+│ expos  ┆ LuminanceMean           ┆ 212   ┆ 2412  ┆ 25        ┆ 0.514 ┆ 0.003 ┆ 0.512 ┆ false │
+│ expos  ┆ LuminanceVariance       ┆ 212   ┆ 2412  ┆ 57        ┆ 0.506 ┆ 0.023 ┆ 0.483 ┆ false │
+│ la_1   ┆ BackgroundUniformity    ┆ 212   ┆ 2412  ┆ 91        ┆ 0.892 ┆ 0.799 ┆ 0.092 ┆ false │
+│ la_1   ┆ InterEyeDistance        ┆ 212   ┆ 2412  ┆ 91        ┆ 0.954 ┆ 0.874 ┆ 0.08  ┆ false │
+│ la_1   ┆ HeadSize                ┆ 212   ┆ 2412  ┆ 22        ┆ 0.782 ┆ 0.716 ┆ 0.065 ┆ false │
+│ la_2   ┆ BackgroundUniformity    ┆ 211   ┆ 2413  ┆ 91        ┆ 0.864 ┆ 0.787 ┆ 0.078 ┆ false │
+│ la_2   ┆ InterEyeDistance        ┆ 211   ┆ 2413  ┆ 90        ┆ 0.899 ┆ 0.822 ┆ 0.077 ┆ false │
+│ la_2   ┆ HeadSize                ┆ 211   ┆ 2413  ┆ 34        ┆ 0.839 ┆ 0.789 ┆ 0.05  ┆ false │
+│ light  ┆ OverExposurePrevention  ┆ 49    ┆ 2575  ┆ 91        ┆ 0.857 ┆ 0.012 ┆ 0.844 ┆ true  │
+│ light  ┆ LuminanceVariance       ┆ 49    ┆ 2575  ┆ 64        ┆ 0.725 ┆ 0.106 ┆ 0.619 ┆ true  │
+│ light  ┆ UnifiedQualityScore     ┆ 49    ┆ 2575  ┆ 59        ┆ 0.68  ┆ 0.334 ┆ 0.346 ┆ false │
+│ mkup   ┆ UnifiedQualityScore     ┆ 135   ┆ 2489  ┆ 71        ┆ 0.797 ┆ 0.504 ┆ 0.293 ┆ false │
+│ mkup   ┆ LuminanceMean           ┆ 135   ┆ 2489  ┆ 99        ┆ 0.78  ┆ 0.6   ┆ 0.18  ┆ false │
+│ mkup   ┆ ExpressionNeutrality    ┆ 135   ┆ 2489  ┆ 98        ┆ 0.739 ┆ 0.563 ┆ 0.176 ┆ false │
+│ oof    ┆ Sharpness               ┆ 202   ┆ 2422  ┆ 73        ┆ 0.982 ┆ 0.078 ┆ 0.904 ┆ true  │
+│ oof    ┆ InterEyeDistance        ┆ 202   ┆ 2422  ┆ 91        ┆ 0.944 ┆ 0.873 ┆ 0.071 ┆ false │
+│ oof    ┆ HeadSize                ┆ 202   ┆ 2422  ┆ 39        ┆ 0.831 ┆ 0.765 ┆ 0.066 ┆ false │
+│ pixel  ┆ Sharpness               ┆ 214   ┆ 2410  ┆ 99        ┆ 0.86  ┆ 0.334 ┆ 0.525 ┆ false │
+│ pixel  ┆ InterEyeDistance        ┆ 214   ┆ 2410  ┆ 90        ┆ 0.96  ┆ 0.877 ┆ 0.083 ┆ false │
+│ pixel  ┆ BackgroundUniformity    ┆ 214   ┆ 2410  ┆ 92        ┆ 0.911 ┆ 0.844 ┆ 0.067 ┆ false │
+│ poster ┆ DynamicRange            ┆ 214   ┆ 2410  ┆ 92        ┆ 0.958 ┆ 0.184 ┆ 0.773 ┆ true  │
+│ poster ┆ OverExposurePrevention  ┆ 214   ┆ 2410  ┆ 100       ┆ 0.467 ┆ 0.036 ┆ 0.431 ┆ false │
+│ poster ┆ LuminanceVariance       ┆ 214   ┆ 2410  ┆ 78        ┆ 0.68  ┆ 0.424 ┆ 0.255 ┆ false │
+│ sat    ┆ NaturalColour           ┆ 214   ┆ 2410  ┆ 100       ┆ 0.788 ┆ 0.005 ┆ 0.783 ┆ true  │
+│ sat    ┆ UnifiedQualityScore     ┆ 214   ┆ 2410  ┆ 74        ┆ 0.755 ┆ 0.644 ┆ 0.111 ┆ false │
+│ sat    ┆ LuminanceVariance       ┆ 214   ┆ 2410  ┆ 68        ┆ 0.24  ┆ 0.132 ┆ 0.108 ┆ false │
+│ sm     ┆ MouthClosed             ┆ 208   ┆ 2416  ┆ 96        ┆ 0.904 ┆ 0.005 ┆ 0.899 ┆ true  │
+│ sm     ┆ ExpressionNeutrality    ┆ 208   ┆ 2416  ┆ 88        ┆ 0.946 ┆ 0.058 ┆ 0.888 ┆ true  │
+│ sm     ┆ Sharpness               ┆ 208   ┆ 2416  ┆ 100       ┆ 0.779 ┆ 0.672 ┆ 0.107 ┆ false │
+│ sun    ┆ EyesVisible             ┆ 154   ┆ 2470  ┆ 50        ┆ 1.0   ┆ 0.0   ┆ 1.0   ┆ true  │
+│ sun    ┆ FaceOcclusionPrevention ┆ 154   ┆ 2470  ┆ 82        ┆ 0.999 ┆ 0.001 ┆ 0.998 ┆ true  │
+│ sun    ┆ UnifiedQualityScore     ┆ 154   ┆ 2470  ┆ 49        ┆ 0.887 ┆ 0.159 ┆ 0.727 ┆ true  │
+│ tq     ┆ HeadPoseYawFrontal      ┆ 90    ┆ 2534  ┆ 100       ┆ 0.941 ┆ 0.017 ┆ 0.925 ┆ true  │
+│ tq     ┆ HeadPoseRollFrontal     ┆ 90    ┆ 2534  ┆ 100       ┆ 0.315 ┆ 0.001 ┆ 0.314 ┆ false │
+│ tq     ┆ InterEyeDistance        ┆ 90    ┆ 2534  ┆ 71        ┆ 0.347 ┆ 0.062 ┆ 0.284 ┆ false │
+│ zoom   ┆ MarginAboveTheFace      ┆ 198   ┆ 2426  ┆ 2         ┆ 0.98  ┆ 0.029 ┆ 0.95  ┆ true  │
+│ zoom   ┆ Sharpness               ┆ 198   ┆ 2426  ┆ 94        ┆ 0.844 ┆ 0.146 ┆ 0.698 ┆ true  │
+│ zoom   ┆ NoHeadCoverings         ┆ 198   ┆ 2426  ┆ 100       ┆ 0.636 ┆ 0.052 ┆ 0.584 ┆ false │
+└────────┴─────────────────────────┴───────┴───────┴───────────┴───────┴───────┴───────┴───────┘
+tabella completa: outputs/soglie/soglie_v5_tono_scan.csv
+
+POSA: tolleranza in gradi e cosa diventa sullo scalar
+  HeadPoseYawFrontal: +-5 gradi -> scalar 99.24 (arrotondato 99), quel valore copre 4.05-7.03 gradi: sullo scalar il confine ICAO non si separa; usa .native
+  HeadPosePitchFrontal: +-5 gradi -> scalar 99.24 (arrotondato 99), quel valore copre 4.05-7.03 gradi: sullo scalar il confine ICAO non si separa; usa .native
+  HeadPoseRollFrontal: +-8 gradi -> scalar 98.06 (arrotondato 98), quel valore copre 7.03-9.1 gradi: sullo scalar il confine ICAO non si separa; usa .native
+
+POSA: campioni per livello e dataset (bordi congelati)
+shape: (67, 4)
+┌──────────────────────┬─────────┬──────────────┬───────┐
+│ component            ┆ dataset ┆ level        ┆ n     │
+│ ---                  ┆ ---     ┆ ---          ┆ ---   │
+│ str                  ┆ str     ┆ str          ┆ i64   │
+╞══════════════════════╪═════════╪══════════════╪═══════╡
+│ HeadPosePitchFrontal ┆ cfd     ┆ neg_lieve    ┆ 10    │
+│ HeadPosePitchFrontal ┆ cfd     ┆ neg_moderata ┆ 4     │
+│ HeadPosePitchFrontal ┆ cfd     ┆ ok           ┆ 777   │
+│ HeadPosePitchFrontal ┆ cfd     ┆ pos_forte    ┆ 32    │
+│ HeadPosePitchFrontal ┆ cfd     ┆ pos_lieve    ┆ 412   │
+│ HeadPosePitchFrontal ┆ cfd     ┆ pos_moderata ┆ 206   │
+│ HeadPosePitchFrontal ┆ feret   ┆ neg_forte    ┆ 1569  │
+│ HeadPosePitchFrontal ┆ feret   ┆ neg_lieve    ┆ 778   │
+│ HeadPosePitchFrontal ┆ feret   ┆ neg_moderata ┆ 735   │
+│ HeadPosePitchFrontal ┆ feret   ┆ ok           ┆ 5831  │
+│ HeadPosePitchFrontal ┆ feret   ┆ pos_forte    ┆ 694   │
+│ HeadPosePitchFrontal ┆ feret   ┆ pos_lieve    ┆ 1153  │
+│ HeadPosePitchFrontal ┆ feret   ┆ pos_moderata ┆ 576   │
+│ HeadPosePitchFrontal ┆ glint   ┆ neg_forte    ┆ 953   │
+│ HeadPosePitchFrontal ┆ glint   ┆ neg_lieve    ┆ 1000  │
+│ HeadPosePitchFrontal ┆ glint   ┆ neg_moderata ┆ 943   │
+│ HeadPosePitchFrontal ┆ glint   ┆ ok           ┆ 11779 │
+│ HeadPosePitchFrontal ┆ glint   ┆ pos_forte    ┆ 5106  │
+│ HeadPosePitchFrontal ┆ glint   ┆ pos_lieve    ┆ 5160  │
+│ HeadPosePitchFrontal ┆ glint   ┆ pos_moderata ┆ 5059  │
+│ HeadPosePitchFrontal ┆ tono    ┆ neg_moderata ┆ 1     │
+│ HeadPosePitchFrontal ┆ tono    ┆ ok           ┆ 1957  │
+│ HeadPosePitchFrontal ┆ tono    ┆ pos_forte    ┆ 79    │
+│ HeadPosePitchFrontal ┆ tono    ┆ pos_lieve    ┆ 1142  │
+│ HeadPosePitchFrontal ┆ tono    ┆ pos_moderata ┆ 612   │
+│ HeadPoseRollFrontal  ┆ cfd     ┆ ok           ┆ 1441  │
+│ HeadPoseRollFrontal  ┆ feret   ┆ neg_forte    ┆ 436   │
+│ HeadPoseRollFrontal  ┆ feret   ┆ neg_lieve    ┆ 408   │
+│ HeadPoseRollFrontal  ┆ feret   ┆ neg_moderata ┆ 401   │
+│ HeadPoseRollFrontal  ┆ feret   ┆ ok           ┆ 8693  │
+│ HeadPoseRollFrontal  ┆ feret   ┆ pos_forte    ┆ 459   │
+│ HeadPoseRollFrontal  ┆ feret   ┆ pos_lieve    ┆ 458   │
+│ HeadPoseRollFrontal  ┆ feret   ┆ pos_moderata ┆ 481   │
+│ HeadPoseRollFrontal  ┆ glint   ┆ neg_forte    ┆ 9     │
+│ HeadPoseRollFrontal  ┆ glint   ┆ neg_lieve    ┆ 142   │
+│ HeadPoseRollFrontal  ┆ glint   ┆ neg_moderata ┆ 49    │
+│ HeadPoseRollFrontal  ┆ glint   ┆ ok           ┆ 29560 │
+│ HeadPoseRollFrontal  ┆ glint   ┆ pos_forte    ┆ 5     │
+│ HeadPoseRollFrontal  ┆ glint   ┆ pos_lieve    ┆ 179   │
+│ HeadPoseRollFrontal  ┆ glint   ┆ pos_moderata ┆ 56    │
+│ HeadPoseRollFrontal  ┆ tono    ┆ neg_lieve    ┆ 4     │
+│ HeadPoseRollFrontal  ┆ tono    ┆ neg_moderata ┆ 1     │
+│ HeadPoseRollFrontal  ┆ tono    ┆ ok           ┆ 3786  │
+│ HeadPoseYawFrontal   ┆ cfd     ┆ neg_lieve    ┆ 5     │
+│ HeadPoseYawFrontal   ┆ cfd     ┆ ok           ┆ 1432  │
+│ HeadPoseYawFrontal   ┆ cfd     ┆ pos_lieve    ┆ 4     │
+│ HeadPoseYawFrontal   ┆ feret   ┆ neg_forte    ┆ 3537  │
+│ HeadPoseYawFrontal   ┆ feret   ┆ neg_lieve    ┆ 284   │
+│ HeadPoseYawFrontal   ┆ feret   ┆ neg_moderata ┆ 356   │
+│ HeadPoseYawFrontal   ┆ feret   ┆ ok           ┆ 2391  │
+│ HeadPoseYawFrontal   ┆ feret   ┆ pos_forte    ┆ 3837  │
+│ HeadPoseYawFrontal   ┆ feret   ┆ pos_lieve    ┆ 349   │
+│ HeadPoseYawFrontal   ┆ feret   ┆ pos_moderata ┆ 582   │
+│ HeadPoseYawFrontal   ┆ glint   ┆ neg_forte    ┆ 3593  │
+│ HeadPoseYawFrontal   ┆ glint   ┆ neg_lieve    ┆ 3670  │
+│ HeadPoseYawFrontal   ┆ glint   ┆ neg_moderata ┆ 3595  │
+│ HeadPoseYawFrontal   ┆ glint   ┆ ok           ┆ 8948  │
+│ HeadPoseYawFrontal   ┆ glint   ┆ pos_forte    ┆ 3461  │
+│ HeadPoseYawFrontal   ┆ glint   ┆ pos_lieve    ┆ 3384  │
+│ HeadPoseYawFrontal   ┆ glint   ┆ pos_moderata ┆ 3349  │
+│ HeadPoseYawFrontal   ┆ tono    ┆ neg_forte    ┆ 12    │
+│ HeadPoseYawFrontal   ┆ tono    ┆ neg_lieve    ┆ 34    │
+│ HeadPoseYawFrontal   ┆ tono    ┆ neg_moderata ┆ 26    │
+│ HeadPoseYawFrontal   ┆ tono    ┆ ok           ┆ 3665  │
+│ HeadPoseYawFrontal   ┆ tono    ┆ pos_forte    ┆ 20    │
+│ HeadPoseYawFrontal   ┆ tono    ┆ pos_lieve    ┆ 10    │
+│ HeadPoseYawFrontal   ┆ tono    ┆ pos_moderata ┆ 24    │
+└──────────────────────┴─────────┴──────────────┴───────┘
+
+SCALAR: campioni sotto soglia per dataset (n_below piccolo = poco da testare)
+shape: (136, 7)
+┌──────────────────────┬──────────────────────┬─────────┬───────────┬───────┬─────────┬────────────┐
+│ component            ┆ fact                 ┆ dataset ┆ threshold ┆ n     ┆ n_below ┆ frac_below │
+│ ---                  ┆ ---                  ┆ ---     ┆ ---       ┆ ---   ┆ ---     ┆ ---        │
+│ str                  ┆ str                  ┆ str     ┆ f64       ┆ u32   ┆ u32     ┆ f64        │
+╞══════════════════════╪══════════════════════╪═════════╪═══════════╪═══════╪═════════╪════════════╡
+│ BackgroundUniformity ┆ BackgroundUniformity ┆ cfd     ┆ 25.0      ┆ 1441  ┆ 1       ┆ 0.001      │
+│                      ┆ _low                 ┆         ┆           ┆       ┆         ┆            │
+│ BackgroundUniformity ┆ BackgroundUniformity ┆ feret   ┆ 25.0      ┆ 11324 ┆ 119     ┆ 0.011      │
+│                      ┆ _low                 ┆         ┆           ┆       ┆         ┆            │
+│ BackgroundUniformity ┆ BackgroundUniformity ┆ glint   ┆ 25.0      ┆ 29939 ┆ 2990    ┆ 0.1        │
+│                      ┆ _low                 ┆         ┆           ┆       ┆         ┆            │
+│ BackgroundUniformity ┆ BackgroundUniformity ┆ tono    ┆ 25.0      ┆ 3791  ┆ 40      ┆ 0.011      │
+│                      ┆ _low                 ┆         ┆           ┆       ┆         ┆            │
+│ DynamicRange         ┆ DynamicRange_low     ┆ cfd     ┆ 73.0      ┆ 1441  ┆ 69      ┆ 0.048      │
+│ DynamicRange         ┆ DynamicRange_low     ┆ feret   ┆ 73.0      ┆ 11326 ┆ 4597    ┆ 0.406      │
+│ DynamicRange         ┆ DynamicRange_low     ┆ glint   ┆ 73.0      ┆ 29970 ┆ 2920    ┆ 0.097      │
+│ DynamicRange         ┆ DynamicRange_low     ┆ tono    ┆ 73.0      ┆ 3791  ┆ 150     ┆ 0.04       │
+│ ExpressionNeutrality ┆ not_neutral          ┆ cfd     ┆ 76.0      ┆ 1441  ┆ 613     ┆ 0.425      │
+│ ExpressionNeutrality ┆ not_neutral          ┆ feret   ┆ 76.0      ┆ 11326 ┆ 4045    ┆ 0.357      │
+│ ExpressionNeutrality ┆ not_neutral          ┆ glint   ┆ 76.0      ┆ 29970 ┆ 21833   ┆ 0.728      │
+│ ExpressionNeutrality ┆ not_neutral          ┆ tono    ┆ 76.0      ┆ 3791  ┆ 332     ┆ 0.088      │
+│ ExpressionNeutrality ┆ not_neutral_tono     ┆ cfd     ┆ 88.0      ┆ 1441  ┆ 622     ┆ 0.432      │
+│ ExpressionNeutrality ┆ not_neutral_tono     ┆ feret   ┆ 88.0      ┆ 11326 ┆ 6258    ┆ 0.553      │
+│ ExpressionNeutrality ┆ not_neutral_tono     ┆ glint   ┆ 88.0      ┆ 29970 ┆ 25447   ┆ 0.849      │
+│ ExpressionNeutrality ┆ not_neutral_tono     ┆ tono    ┆ 88.0      ┆ 3791  ┆ 535     ┆ 0.141      │
+│ EyesOpen             ┆ EyesOpen_low         ┆ cfd     ┆ 77.0      ┆ 1441  ┆ 3       ┆ 0.002      │
+│ EyesOpen             ┆ EyesOpen_low         ┆ feret   ┆ 77.0      ┆ 11326 ┆ 1095    ┆ 0.097      │
+│ EyesOpen             ┆ EyesOpen_low         ┆ glint   ┆ 77.0      ┆ 29970 ┆ 1471    ┆ 0.049      │
+│ EyesOpen             ┆ EyesOpen_low         ┆ tono    ┆ 77.0      ┆ 3791  ┆ 287     ┆ 0.076      │
+│ EyesOpen             ┆ eyes_closed          ┆ cfd     ┆ 89.0      ┆ 1441  ┆ 7       ┆ 0.005      │
+│ EyesOpen             ┆ eyes_closed          ┆ feret   ┆ 89.0      ┆ 11326 ┆ 2013    ┆ 0.178      │
+│ EyesOpen             ┆ eyes_closed          ┆ glint   ┆ 89.0      ┆ 29970 ┆ 2389    ┆ 0.08       │
+│ EyesOpen             ┆ eyes_closed          ┆ tono    ┆ 89.0      ┆ 3791  ┆ 290     ┆ 0.076      │
+│ EyesVisible          ┆ EyesVisible_low      ┆ cfd     ┆ 83.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ EyesVisible          ┆ EyesVisible_low      ┆ feret   ┆ 83.0      ┆ 10841 ┆ 1076    ┆ 0.099      │
+│ EyesVisible          ┆ EyesVisible_low      ┆ glint   ┆ 83.0      ┆ 29969 ┆ 3175    ┆ 0.106      │
+│ EyesVisible          ┆ EyesVisible_low      ┆ tono    ┆ 83.0      ┆ 3791  ┆ 252     ┆ 0.066      │
+│ EyesVisible          ┆ eyes_covered         ┆ cfd     ┆ 100.0     ┆ 1441  ┆ 4       ┆ 0.003      │
+│ EyesVisible          ┆ eyes_covered         ┆ feret   ┆ 100.0     ┆ 10841 ┆ 5463    ┆ 0.504      │
+│ EyesVisible          ┆ eyes_covered         ┆ glint   ┆ 100.0     ┆ 29969 ┆ 7900    ┆ 0.264      │
+│ EyesVisible          ┆ eyes_covered         ┆ tono    ┆ 100.0     ┆ 3791  ┆ 692     ┆ 0.183      │
+│ EyesVisible          ┆ eyes_covered_sun     ┆ cfd     ┆ 50.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ EyesVisible          ┆ eyes_covered_sun     ┆ feret   ┆ 50.0      ┆ 10841 ┆ 263     ┆ 0.024      │
+│ EyesVisible          ┆ eyes_covered_sun     ┆ glint   ┆ 50.0      ┆ 29969 ┆ 1855    ┆ 0.062      │
+│ EyesVisible          ┆ eyes_covered_sun     ┆ tono    ┆ 50.0      ┆ 3791  ┆ 223     ┆ 0.059      │
+│ FaceOcclusionPrevent ┆ face_occluded        ┆ cfd     ┆ 94.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ ion                  ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ FaceOcclusionPrevent ┆ face_occluded        ┆ feret   ┆ 94.0      ┆ 11326 ┆ 3858    ┆ 0.341      │
+│ ion                  ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ FaceOcclusionPrevent ┆ face_occluded        ┆ glint   ┆ 94.0      ┆ 29970 ┆ 17769   ┆ 0.593      │
+│ ion                  ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ FaceOcclusionPrevent ┆ face_occluded        ┆ tono    ┆ 94.0      ┆ 3791  ┆ 805     ┆ 0.212      │
+│ ion                  ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ HeadPoseYawFrontal   ┆ strongly_turned      ┆ cfd     ┆ 67.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ HeadPoseYawFrontal   ┆ strongly_turned      ┆ feret   ┆ 67.0      ┆ 11326 ┆ 5665    ┆ 0.5        │
+│ HeadPoseYawFrontal   ┆ strongly_turned      ┆ glint   ┆ 67.0      ┆ 29970 ┆ 1951    ┆ 0.065      │
+│ HeadPoseYawFrontal   ┆ strongly_turned      ┆ tono    ┆ 67.0      ┆ 3791  ┆ 5       ┆ 0.001      │
+│ HeadPoseYawFrontal   ┆ turned               ┆ cfd     ┆ 98.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ HeadPoseYawFrontal   ┆ turned               ┆ feret   ┆ 98.0      ┆ 11326 ┆ 8473    ┆ 0.748      │
+│ HeadPoseYawFrontal   ┆ turned               ┆ glint   ┆ 98.0      ┆ 29970 ┆ 16152   ┆ 0.539      │
+│ HeadPoseYawFrontal   ┆ turned               ┆ tono    ┆ 98.0      ┆ 3791  ┆ 90      ┆ 0.024      │
+│ HeadSize             ┆ HeadSize_low         ┆ cfd     ┆ 15.0      ┆ 1441  ┆ 50      ┆ 0.035      │
+│ HeadSize             ┆ HeadSize_low         ┆ feret   ┆ 15.0      ┆ 11326 ┆ 8615    ┆ 0.761      │
+│ …                    ┆ …                    ┆ …       ┆ …         ┆ …     ┆ …       ┆ …          │
+│ MouthClosed          ┆ mouth_open           ┆ glint   ┆ 94.0      ┆ 29970 ┆ 15984   ┆ 0.533      │
+│ MouthClosed          ┆ mouth_open           ┆ tono    ┆ 94.0      ┆ 3791  ┆ 262     ┆ 0.069      │
+│ MouthOcclusionPreven ┆ MouthOcclusionPreven ┆ cfd     ┆ 46.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ tion                 ┆ tion_low             ┆         ┆           ┆       ┆         ┆            │
+│ MouthOcclusionPreven ┆ MouthOcclusionPreven ┆ feret   ┆ 46.0      ┆ 11326 ┆ 173     ┆ 0.015      │
+│ tion                 ┆ tion_low             ┆         ┆           ┆       ┆         ┆            │
+│ MouthOcclusionPreven ┆ MouthOcclusionPreven ┆ glint   ┆ 46.0      ┆ 29970 ┆ 3036    ┆ 0.101      │
+│ tion                 ┆ tion_low             ┆         ┆           ┆       ┆         ┆            │
+│ MouthOcclusionPreven ┆ MouthOcclusionPreven ┆ tono    ┆ 46.0      ┆ 3791  ┆ 0       ┆ 0.0        │
+│ tion                 ┆ tion_low             ┆         ┆           ┆       ┆         ┆            │
+│ NaturalColour        ┆ NaturalColour_low    ┆ cfd     ┆ 62.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│ NaturalColour        ┆ NaturalColour_low    ┆ feret   ┆ 62.0      ┆ 11325 ┆ 229     ┆ 0.02       │
+│ NaturalColour        ┆ NaturalColour_low    ┆ glint   ┆ 62.0      ┆ 29970 ┆ 2978    ┆ 0.099      │
+│ NaturalColour        ┆ NaturalColour_low    ┆ tono    ┆ 62.0      ┆ 3791  ┆ 144     ┆ 0.038      │
+│ NaturalColour        ┆ unnatural_colour     ┆ cfd     ┆ 100.0     ┆ 1441  ┆ 1       ┆ 0.001      │
+│ NaturalColour        ┆ unnatural_colour     ┆ feret   ┆ 100.0     ┆ 11325 ┆ 559     ┆ 0.049      │
+│ NaturalColour        ┆ unnatural_colour     ┆ glint   ┆ 100.0     ┆ 29970 ┆ 8537    ┆ 0.285      │
+│ NaturalColour        ┆ unnatural_colour     ┆ tono    ┆ 100.0     ┆ 3791  ┆ 264     ┆ 0.07       │
+│ NoHeadCoverings      ┆ NoHeadCoverings_low  ┆ cfd     ┆ 17.0      ┆ 1441  ┆ 7       ┆ 0.005      │
+│ NoHeadCoverings      ┆ NoHeadCoverings_low  ┆ feret   ┆ 17.0      ┆ 11326 ┆ 118     ┆ 0.01       │
+│ NoHeadCoverings      ┆ NoHeadCoverings_low  ┆ glint   ┆ 17.0      ┆ 29970 ┆ 2888    ┆ 0.096      │
+│ NoHeadCoverings      ┆ NoHeadCoverings_low  ┆ tono    ┆ 17.0      ┆ 3791  ┆ 131     ┆ 0.035      │
+│ NoHeadCoverings      ┆ head_covering        ┆ cfd     ┆ 47.0      ┆ 1441  ┆ 8       ┆ 0.006      │
+│ NoHeadCoverings      ┆ head_covering        ┆ feret   ┆ 47.0      ┆ 11326 ┆ 192     ┆ 0.017      │
+│ NoHeadCoverings      ┆ head_covering        ┆ glint   ┆ 47.0      ┆ 29970 ┆ 7016    ┆ 0.234      │
+│ NoHeadCoverings      ┆ head_covering        ┆ tono    ┆ 47.0      ┆ 3791  ┆ 184     ┆ 0.049      │
+│ OverExposurePreventi ┆ OverExposurePreventi ┆ cfd     ┆ 100.0     ┆ 1441  ┆ 587     ┆ 0.407      │
+│ on                   ┆ on_low               ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ OverExposurePreventi ┆ feret   ┆ 100.0     ┆ 11323 ┆ 2819    ┆ 0.249      │
+│ on                   ┆ on_low               ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ OverExposurePreventi ┆ glint   ┆ 100.0     ┆ 29540 ┆ 1398    ┆ 0.047      │
+│ on                   ┆ on_low               ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ OverExposurePreventi ┆ tono    ┆ 100.0     ┆ 3791  ┆ 269     ┆ 0.071      │
+│ on                   ┆ on_low               ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ overexposed          ┆ cfd     ┆ 91.0      ┆ 1441  ┆ 19      ┆ 0.013      │
+│ on                   ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ overexposed          ┆ feret   ┆ 91.0      ┆ 11323 ┆ 429     ┆ 0.038      │
+│ on                   ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ overexposed          ┆ glint   ┆ 91.0      ┆ 29540 ┆ 994     ┆ 0.034      │
+│ on                   ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ OverExposurePreventi ┆ overexposed          ┆ tono    ┆ 91.0      ┆ 3791  ┆ 91      ┆ 0.024      │
+│ on                   ┆                      ┆         ┆           ┆       ┆         ┆            │
+│ Sharpness            ┆ Sharpness_low        ┆ cfd     ┆ 55.0      ┆ 1441  ┆ 58      ┆ 0.04       │
+│ Sharpness            ┆ Sharpness_low        ┆ feret   ┆ 55.0      ┆ 11326 ┆ 155     ┆ 0.014      │
+│ Sharpness            ┆ Sharpness_low        ┆ glint   ┆ 55.0      ┆ 29970 ┆ 3056    ┆ 0.102      │
+│ Sharpness            ┆ Sharpness_low        ┆ tono    ┆ 55.0      ┆ 3791  ┆ 400     ┆ 0.106      │
+│ Sharpness            ┆ blurry               ┆ cfd     ┆ 73.0      ┆ 1441  ┆ 73      ┆ 0.051      │
+│ Sharpness            ┆ blurry               ┆ feret   ┆ 73.0      ┆ 11326 ┆ 422     ┆ 0.037      │
+│ Sharpness            ┆ blurry               ┆ glint   ┆ 73.0      ┆ 29970 ┆ 4029    ┆ 0.134      │
+│ Sharpness            ┆ blurry               ┆ tono    ┆ 73.0      ┆ 3791  ┆ 560     ┆ 0.148      │
+│ SingleFacePresent    ┆ SingleFacePresent_lo ┆ cfd     ┆ 100.0     ┆ 1441  ┆ 13      ┆ 0.009      │
+│                      ┆ w                    ┆         ┆           ┆       ┆         ┆            │
+│ SingleFacePresent    ┆ SingleFacePresent_lo ┆ feret   ┆ 100.0     ┆ 11326 ┆ 837     ┆ 0.074      │
+│                      ┆ w                    ┆         ┆           ┆       ┆         ┆            │
+│ SingleFacePresent    ┆ SingleFacePresent_lo ┆ glint   ┆ 100.0     ┆ 29970 ┆ 157     ┆ 0.005      │
+│                      ┆ w                    ┆         ┆           ┆       ┆         ┆            │
+│ SingleFacePresent    ┆ SingleFacePresent_lo ┆ tono    ┆ 100.0     ┆ 3791  ┆ 147     ┆ 0.039      │
+│                      ┆ w                    ┆         ┆           ┆       ┆         ┆            │
+│ UnderExposurePrevent ┆ UnderExposurePrevent ┆ cfd     ┆ 100.0     ┆ 1441  ┆ 17      ┆ 0.012      │
+│ ion                  ┆ ion_low              ┆         ┆           ┆       ┆         ┆            │
+│ UnderExposurePrevent ┆ UnderExposurePrevent ┆ feret   ┆ 100.0     ┆ 11323 ┆ 2139    ┆ 0.189      │
+│ ion                  ┆ ion_low              ┆         ┆           ┆       ┆         ┆            │
+│ UnderExposurePrevent ┆ UnderExposurePrevent ┆ glint   ┆ 100.0     ┆ 29540 ┆ 2192    ┆ 0.074      │
+│ ion                  ┆ ion_low              ┆         ┆           ┆       ┆         ┆            │
+│ UnderExposurePrevent ┆ UnderExposurePrevent ┆ tono    ┆ 100.0     ┆ 3791  ┆ 72      ┆ 0.019      │
+│ ion                  ┆ ion_low              ┆         ┆           ┆       ┆         ┆            │
+│ UnifiedQualityScore  ┆ UnifiedQualityScore_ ┆ cfd     ┆ 10.0      ┆ 1441  ┆ 0       ┆ 0.0        │
+│                      ┆ low                  ┆         ┆           ┆       ┆         ┆            │
+│ UnifiedQualityScore  ┆ UnifiedQualityScore_ ┆ feret   ┆ 10.0      ┆ 11326 ┆ 2397    ┆ 0.212      │
+│                      ┆ low                  ┆         ┆           ┆       ┆         ┆            │
+│ UnifiedQualityScore  ┆ UnifiedQualityScore_ ┆ glint   ┆ 10.0      ┆ 29970 ┆ 2779    ┆ 0.093      │
+│                      ┆ low                  ┆         ┆           ┆       ┆         ┆            │
+│ UnifiedQualityScore  ┆ UnifiedQualityScore_ ┆ tono    ┆ 10.0      ┆ 3791  ┆ 7       ┆ 0.002      │
+│                      ┆ low                  ┆         ┆           ┆       ┆         ┆            │
+└──────────────────────┴──────────────────────┴─────────┴───────────┴───────┴─────────┴────────────┘
+
+scritti: outputs/soglie/soglie_v5.json outputs/soglie/soglie_v5_compat.json outputs/soglie/soglie_v5_ranking.csv

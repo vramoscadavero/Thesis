@@ -44,6 +44,10 @@ PHRASES = {
     "uneven_light": "uneven lighting",
     "bad_exposure": "badly exposed image",
     "bad_background": "non-uniform background",
+    "eyes_covered_sun": "eyes covered",
+    "overexposed": "overexposed face",
+    "unnatural_colour": "unnatural colours",
+    "too_close_top": "face cropped too tightly",
 }
 # Frasi per i componenti senza etichette (proposte mie: da rivedere)
 PHRASES.update({
@@ -281,12 +285,17 @@ RULES = [
          pos=lambda: tono("cap"), neg=lambda: tono_other("cap")),
     dict(comp="Sharpness", fact="blurry", confirmed=False,
          pos=lambda: tono("oof"), neg=lambda: tono_other("oof")),
-    dict(comp="IlluminationUniformity", fact="uneven_light", confirmed=False,
+    # --- scelte dalla scansione TONO (soglie_v4_tono_scan.csv): per ogni cartella il componente con J piu' alto ---
+    dict(comp="EyesVisible", fact="eyes_covered_sun", confirmed=False,            # sun: J 1.00, TPR 1.00, FPR 0.00
+         pos=lambda: tono("sun"), neg=lambda: tono_other("sun")),
+    dict(comp="OverExposurePrevention", fact="overexposed", confirmed=False,      # light: J 0.84 (IlluminationUniformity non la vede)
          pos=lambda: tono("light"), neg=lambda: tono_other("light")),
-    dict(comp="OverExposurePrevention", fact="bad_exposure", confirmed=False,
+    dict(comp="LuminanceMean", fact="bad_exposure", confirmed=False, min_tpr=0.5,  # expos: precisa (FPR 0.003) ma TPR ~0.5
          pos=lambda: tono("expos"), neg=lambda: tono_other("expos")),
-    dict(comp="BackgroundUniformity", fact="bad_background", confirmed=False,
-         pos=lambda: tono("bkg"), neg=lambda: tono_other("bkg")),
+    dict(comp="NaturalColour", fact="unnatural_colour", confirmed=False,          # sat: J 0.78 con soglia 100 (controlla la copertura)
+         pos=lambda: tono("sat"), neg=lambda: tono_other("sat")),
+    dict(comp="MarginAboveTheFace", fact="too_close_top", confirmed=False,        # zoom: J 0.95 con soglia 2 (controlla la copertura)
+         pos=lambda: tono("zoom"), neg=lambda: tono_other("zoom")),
 ]
 
 
@@ -351,15 +360,44 @@ def labelled_rules(data, args):
             continue
         sub = pl.concat([pos, neg])
         res = evaluate(sub[col].to_numpy().astype(float), sub["y"].to_numpy(), sub["subject"].to_numpy(),
-                       args.min_tpr, args.max_fpr, args.k, args.min_n, args.seed)
+                       rule.get("min_tpr", args.min_tpr), args.max_fpr, args.k, args.min_n, args.seed)
         if res is None:
             rows.append({**base, "status": "insufficient_data", "source": f"meno di {args.min_n} esempi per classe/meta'"})
             continue
-        ok = res["tpr_heldout"] >= args.min_tpr and res["fpr_heldout"] <= args.max_fpr
+        ok = res["tpr_heldout"] >= rule.get("min_tpr", args.min_tpr) and res["fpr_heldout"] <= args.max_fpr
         dsets = "+".join(data.filter(rule["pos"]())["dataset"].unique().to_list())
         rows.append({**base, **res, "dataset_ref": dsets, "status": "validated" if ok else "weak",
                      "source": f"etichette {dsets} ({fact}), scelta su meta' dei soggetti, misura sull'altra (x{res['splits_used']})"})
     return rows
+
+
+def tono_scan(data, args):
+    """Per ogni cartella TONO prova TUTTI i componenti .scalar (cartella contro le altre) e misura TPR/FPR sulla meta'
+    dei soggetti non usata per scegliere la soglia. Serve a scoprire quale componente vede quale difetto, invece di
+    indovinarlo nelle RULES. Attenzione: i negativi sono le altre cartelle, che hanno a loro volta difetti."""
+    t = data.filter(pl.col("dataset") == "tono")
+    if t.height == 0 or "folder" not in t.columns:
+        return None
+    cols = [c for c in t.columns if c.endswith(".scalar")]
+    rows = []
+    for fo in sorted(t["folder"].drop_nulls().unique().to_list()):
+        for col in cols:
+            d = t.select("subject", "folder", col).drop_nulls()
+            pos, neg = d.filter(pl.col("folder") == fo), d.filter(pl.col("folder") != fo)
+            if min(pos.height, neg.height) < 2 * args.min_n:
+                continue
+            sub = pl.concat([pos.with_columns(pl.lit(1).alias("y")), neg.with_columns(pl.lit(0).alias("y"))])
+            res = evaluate(sub[col].to_numpy().astype(float), sub["y"].to_numpy(), sub["subject"].to_numpy(),
+                           args.min_tpr, args.max_fpr, args.k, args.min_n, args.seed)
+            if res is None:
+                continue
+            rows.append(dict(folder=fo, component=col[:-7], n_pos=pos.height, n_neg=neg.height,
+                             threshold=res["threshold"], tpr=round(res["tpr_heldout"], 3),
+                             fpr=round(res["fpr_heldout"], 3), j=round(res["tpr_heldout"] - res["fpr_heldout"], 3),
+                             ok=res["tpr_heldout"] >= args.min_tpr and res["fpr_heldout"] <= args.max_fpr))
+    if not rows:
+        return None
+    return pl.DataFrame(rows).sort(["folder", "j"], descending=[False, True])
 
 
 # ---------------------------------------------------------------------------------------------
@@ -629,6 +667,7 @@ def main():
               "| test:", dict(holdout["dataset"].value_counts().iter_rows()))
 
     rows = labelled_rules(calib, args)      # solo la meta' di calibrazione: il resto resta pulito per il test
+    scan = tono_scan(calib, args)
     # una regola non confermata non copre il componente nel file compatibile: in quel caso serve il ripiego sui percentili
     covered = {r["component"] for r in rows
                if r["status"] == "validated" and (not r["needs_confirmation"] or args.include_unconfirmed)}
@@ -670,6 +709,12 @@ def main():
                         "tpr_heldout", "fpr_heldout", "needs_confirmation"] if c in show.columns]
     print("\nSOGLIE")
     print(show.select(cols))
+
+    if scan is not None:
+        scan.write_csv(out.with_name(out.stem + "_tono_scan.csv"))
+        print("\nTONO: i 3 componenti migliori per cartella (J = TPR - FPR sulla meta' non usata; ok = TPR e FPR nei limiti)")
+        print(scan.group_by("folder", maintain_order=True).head(3))
+        print("tabella completa:", out.with_name(out.stem + "_tono_scan.csv"))
 
     prow = [r for r in rows if r["method"] == "native_graded"]
     if prow:

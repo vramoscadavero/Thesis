@@ -22,15 +22,29 @@ FACTS = {
     "bad_exposure": ("badly exposed image", "well exposed image"),
     "uneven_light": ("uneven lighting on the face", "even lighting on the face"),
     "bad_background": ("non-uniform background", "uniform background"),
+    "eyes_covered_sun": ("eyes covered", "eyes clearly visible"),
+    "overexposed": ("overexposed face", "face not overexposed"),
+    "unnatural_colour": ("unnatural colours", "natural colours"),
+    "too_close_top": ("face cropped too tightly", "proper framing"),
+    # fatti RELATIVI (percentile 10 di Glint): entrano nel prompt solo come difetti, mai come aspetti positivi
+    "Sharpness_low": ("blurry image", "sharp image"),
+    "IlluminationUniformity_low": ("uneven lighting on the face", "even lighting on the face"),
+    "BackgroundUniformity_low": ("non-uniform background", "uniform background"),
 }
 
 # gravita' decrescente: decide quali fatti restano quando sono troppi
-PRIORITY = ["eyes_closed", "face_occluded", "eyes_covered", "head_covering", "not_neutral", "mouth_open",
-            "blurry", "bad_exposure", "uneven_light", "bad_background"]
+PRIORITY = ["eyes_closed", "face_occluded", "eyes_covered", "eyes_covered_sun", "head_covering", "not_neutral",
+            "mouth_open", "blurry", "overexposed", "bad_exposure", "unnatural_colour", "too_close_top",
+            "uneven_light", "bad_background",
+            "Sharpness_low", "IlluminationUniformity_low", "BackgroundUniformity_low"]
 
 # fatti che restano anche con la testa molto girata
-ROBUST = {"head_covering", "not_neutral", "not_neutral_tono", "mouth_open", "blurry", "bad_exposure",
-          "uneven_light", "bad_background"}
+ROBUST = {"overexposed", "unnatural_colour", "head_covering", "not_neutral", "not_neutral_tono", "mouth_open", "blurry", "bad_exposure",
+          "uneven_light", "bad_background", "Sharpness_low", "IlluminationUniformity_low",
+          "BackgroundUniformity_low"}
+# Fatti TONO ancora "non confermati" che usi comunque nel prompt: bassa quota di falsi positivi su CFD/FERET (v5).
+# PROVVISORIO: guarda ~10 immagini per fatto prima di fidarti; togli un nome da qui per escluderlo.
+APPROVED = {"eyes_covered_sun", "overexposed", "blurry"}
 POSE_DEFAULT = {"turned": 98, "strongly_turned": 65}   # usati solo se mancano nel JSON
 
 
@@ -43,7 +57,9 @@ def load_facts(soglie_path, include_status=("validated",), include_unconfirmed=F
             continue
         if r["fact"] not in FACTS or r["status"] not in include_status:
             continue
-        if r.get("needs_confirmation") and not include_unconfirmed:
+        if r.get("needs_confirmation") and not include_unconfirmed and r["fact"] not in APPROVED:
+            continue
+        if r.get("testable") is False:                  # troppo pochi campioni sotto soglia per testarlo
             continue
         if r["component"] in seen or r["fact"] not in PRIORITY and r["fact"] != "not_neutral_tono":
             continue                                    # una sola regola per componente (la prima validata)
@@ -79,7 +95,10 @@ def build_facts(row, facts, pose, max_issues, max_good):
             continue
         if level == "strong" and f["fact"] not in ROBUST:
             continue
-        (cand_i if v < f["threshold"] else cand_g).append(f["fact"])
+        if v < f["threshold"]:
+            cand_i.append(f["fact"])
+        elif not f["fact"].endswith("_low"):             # i fatti relativi non diventano mai "aspetto positivo"
+            cand_g.append(f["fact"])
     rank = lambda name: PRIORITY.index(name) if name in PRIORITY else len(PRIORITY)
     cand_i.sort(key=rank)
     cand_g.sort(key=rank)
@@ -92,10 +111,13 @@ def build_facts(row, facts, pose, max_issues, max_good):
 
 
 def build_prompt(issues, good):
-    return ("Describe a passport-style face photo in at most 2 sentences (max 45 words), using ONLY the facts "
-            "below. Do not mention numbers, and do not infer identity, age, gender, emotion or any detail that "
-            "is not listed. Do not name objects (such as glasses, hats or masks) unless they are listed. "
-            "If Issues is none, say that no problems were detected among the checked aspects.\n"
+    rules = ("Describe a passport-style face photo in at most 2 sentences (max 45 words), using ONLY the facts "
+             "below and mentioning every listed issue. Do not mention numbers, and do not infer identity, age, "
+             "gender, emotion or any detail that is not listed. Do not add opinions or adjectives (such as calm, "
+             "relaxed or composed). Do not name objects (such as glasses, hats or masks) unless they are listed.")
+    if not issues:   # la frase "nessun problema" compare solo quando davvero non ci sono difetti
+        rules += " No issues were found: say that no problems were detected among the checked aspects."
+    return (f"{rules}\n"
             f"Issues: {'; '.join(issues) or 'none'}.\n"
             f"Good aspects: {'; '.join(good) or 'none'}.")
 
@@ -149,7 +171,7 @@ def _build(ofiq_paths, soglie_path, max_issues, max_good, split_fn, include_stat
 
 
 def genera_prompt_soglie(ofiq_paths, soglie_path, out_csv, max_issues=4, max_good=3, split="test",
-                         include_status=("validated",), include_unconfirmed=False):
+                         include_status=("validated", "relative"), include_unconfirmed=False):
     out = _build(ofiq_paths, soglie_path, max_issues, max_good, lambda files: [split] * len(files),
                  include_status, include_unconfirmed)
     out_csv = Path(out_csv).expanduser()
@@ -161,12 +183,12 @@ def genera_prompt_soglie(ofiq_paths, soglie_path, out_csv, max_issues=4, max_goo
 
 # ---- stesse funzioni della vecchia versione, cosi' gli altri script continuano a funzionare ----
 def genera_prompt(csv_path, out_dir, soglie_path=None, test_size=0.2, seed=42, max_issues=4, max_good=3,
-                  include_unconfirmed=False, **_ignorati):
+                  include_unconfirmed=False, include_status=("validated", "relative"), **_ignorati):
     """Come prima: legge il CSV OFIQ, scrive out_dir/prompt_ofiq_soglie.csv e restituisce il DataFrame.
     percentiles / phrases / use_pose della vecchia versione vengono ignorati: ora le soglie vengono dal JSON."""
     paths = [csv_path] if isinstance(csv_path, (str, Path)) else list(csv_path)
     out = _build(paths, trova_soglie(soglie_path), max_issues, max_good,
-                 lambda files: _split(files, test_size, seed), ("validated",), include_unconfirmed)
+                 lambda files: _split(files, test_size, seed), tuple(include_status), include_unconfirmed)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_dir / "prompt_ofiq_soglie.csv", index=False)
@@ -189,7 +211,7 @@ def main():
     ap.add_argument("--max-issues", type=int, default=4)
     ap.add_argument("--max-good", type=int, default=3)
     ap.add_argument("--split", default="test")
-    ap.add_argument("--include-status", nargs="*", default=["validated"], help="es. validated weak")
+    ap.add_argument("--include-status", nargs="*", default=["validated", "relative"], help="es. validated relative weak")
     ap.add_argument("--include-unconfirmed", action="store_true")
     a = ap.parse_args()
     genera_prompt_soglie(a.ofiq, a.soglie, a.out, a.max_issues, a.max_good, a.split, tuple(a.include_status),
