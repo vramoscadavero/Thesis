@@ -45,6 +45,8 @@ ROBUST = {"overexposed", "unnatural_colour", "head_covering", "not_neutral", "no
 # Fatti TONO ancora "non confermati" che usi comunque nel prompt: bassa quota di falsi positivi su CFD/FERET (v5).
 # PROVVISORIO: guarda ~10 immagini per fatto prima di fidarti; togli un nome da qui per escluderlo.
 APPROVED = {"eyes_covered_sun", "overexposed", "blurry"}
+# fatti non calibrati su Glint: spenti se un percorso contiene "glint" (si riattivano con --no-auto-skip)
+GLINT_SKIP = {"not_neutral", "not_neutral_tono"}
 POSE_DEFAULT = {"turned": 98, "strongly_turned": 65}   # usati solo se mancano nel JSON
 
 
@@ -111,8 +113,8 @@ def build_facts(row, facts, pose, max_issues, max_good):
 
 
 def build_prompt(issues, good):
-    rules = ("Describe a passport-style face photo in at most 2 sentences (max 45 words), using ONLY the facts "
-             "below and mentioning every listed issue. Do not mention numbers, and do not infer identity, age, "
+    rules = ("Describe a passport-style face photo in at most 2 fluent sentences (max 45 words, not a list of short "
+             "fragments), using ONLY the facts below and mentioning every listed issue. Do not mention numbers, and do not infer identity, age, "
              "gender, emotion or any detail that is not listed. Do not add opinions or adjectives (such as calm, "
              "relaxed or composed). Do not name objects (such as glasses, hats or masks) unless they are listed.")
     if not issues:   # la frase "nessun problema" compare solo quando davvero non ci sono difetti
@@ -146,12 +148,17 @@ def _split(files, test_size, seed):
     return ["test" if group(f) in test else "train" for f in files]
 
 
-def _build(ofiq_paths, soglie_path, max_issues, max_good, split_fn, include_status, include_unconfirmed):
+def _build(ofiq_paths, soglie_path, max_issues, max_good, split_fn, include_status, include_unconfirmed, auto_skip=True):
     meta = json.loads(Path(soglie_path).read_text())
     if "facts" not in meta:
         raise ValueError(f"{soglie_path} non e' un file di genera_soglie.py (manca 'facts'): "
                          "serve outputs/soglie/soglie_v*.json, non i vecchi percentiles.json")
     facts, pose = load_facts(soglie_path, include_status, include_unconfirmed)
+    if auto_skip and any("glint" in str(p).lower() for p in ofiq_paths):
+        tolti = [f["fact"] for f in facts if f["fact"] in GLINT_SKIP]
+        facts = [f for f in facts if f["fact"] not in GLINT_SKIP]
+        if tolti:
+            print(f"dataset Glint: fatti esclusi perche' non calibrati qui: {tolti}")
     df = read_many(ofiq_paths)
     scal = ["Filename"] + [c for c in df.columns if c.endswith(".scalar")]
     rows = []
@@ -171,9 +178,9 @@ def _build(ofiq_paths, soglie_path, max_issues, max_good, split_fn, include_stat
 
 
 def genera_prompt_soglie(ofiq_paths, soglie_path, out_csv, max_issues=4, max_good=3, split="test",
-                         include_status=("validated", "relative"), include_unconfirmed=False):
+                         include_status=("validated", "relative"), include_unconfirmed=False, auto_skip=True):
     out = _build(ofiq_paths, soglie_path, max_issues, max_good, lambda files: [split] * len(files),
-                 include_status, include_unconfirmed)
+                 include_status, include_unconfirmed, auto_skip)
     out_csv = Path(out_csv).expanduser()
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_csv, index=False)
@@ -188,7 +195,8 @@ def genera_prompt(csv_path, out_dir, soglie_path=None, test_size=0.2, seed=42, m
     percentiles / phrases / use_pose della vecchia versione vengono ignorati: ora le soglie vengono dal JSON."""
     paths = [csv_path] if isinstance(csv_path, (str, Path)) else list(csv_path)
     out = _build(paths, trova_soglie(soglie_path), max_issues, max_good,
-                 lambda files: _split(files, test_size, seed), tuple(include_status), include_unconfirmed)
+                 lambda files: _split(files, test_size, seed), tuple(include_status), include_unconfirmed,
+                 _ignorati.get("auto_skip", True))
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_dir / "prompt_ofiq_soglie.csv", index=False)
@@ -213,9 +221,10 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--include-status", nargs="*", default=["validated", "relative"], help="es. validated relative weak")
     ap.add_argument("--include-unconfirmed", action="store_true")
+    ap.add_argument("--no-auto-skip", action="store_true", help="su Glint non togliere not_neutral")
     a = ap.parse_args()
     genera_prompt_soglie(a.ofiq, a.soglie, a.out, a.max_issues, a.max_good, a.split, tuple(a.include_status),
-                         a.include_unconfirmed)
+                         a.include_unconfirmed, not a.no_auto_skip)
 
 
 if __name__ == "__main__":
