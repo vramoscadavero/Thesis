@@ -1,0 +1,1258 @@
+{
+  "meta": {
+    "version": "thresholds_v2",
+    "created": "2026-12-21T21:19:01",
+    "percentiles": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95,
+      99
+    ],
+    "datasets": {
+      "cfd": {
+        "files": [
+          "data/cfd/OFIQ/ofiq_cfd_00000.csv",
+          "data/cfd/OFIQ/ofiq_cfd_00001.csv"
+        ],
+        "n_rows": 1441
+      },
+      "glint": {
+        "files": [
+          "data/glint/ofiq_glint_10000.csv",
+          "data/glint/ofiq_glint_10001.csv",
+          "data/glint/ofiq_glint_10002.csv",
+          "data/glint/ofiq_glint_10003.csv",
+          "data/glint/ofiq_glint_10004.csv",
+          "data/glint/ofiq_glint_10005.csv"
+        ],
+        "n_rows": 30000
+      },
+      "feret": {
+        "files": [
+          "data/feret/OFIQ/ofiq_feret_00000.csv",
+          "data/feret/OFIQ/ofiq_feret_00001.csv",
+          "data/feret/OFIQ/ofiq_feret_00002.csv"
+        ],
+        "n_rows": 11336
+      }
+    },
+    "convention": "All thresholds are RELATIVE (percentiles of a dataset), not ICAO limits. Scalar: 0-100, 100 = best, so low percentiles are the candidate 'bad' thresholds. Native: see 'direction'. Pose: degrees, use the absolute percentiles.",
+    "tono": {
+      "rule": "fact fires when <component>.scalar < threshold",
+      "min_tpr": 0.7,
+      "max_fpr": 0.2,
+      "negatives": "other TONO folders + CFD images (clean)",
+      "caveat": "threshold chosen and measured on the same data (no subject split); TONO negatives are other defect folders, so FPR is pessimistic"
+    }
+  },
+  "uqs": {
+    "column": "UnifiedQualityScore.scalar",
+    "pooled": {
+      "n_valid": 42737,
+      "n_missing": 40,
+      "min": 0.0,
+      "max": 98.0,
+      "mean": 41.653227882162994,
+      "percentiles": {
+        "p1": 2.0,
+        "p5": 5.0,
+        "p10": 8.0,
+        "p25": 18.0,
+        "p50": 39.0,
+        "p75": 64.0,
+        "p90": 79.0,
+        "p95": 84.0,
+        "p99": 91.0
+      }
+    },
+    "per_dataset": {
+      "cfd": {
+        "n_valid": 1441,
+        "n_missing": 0,
+        "min": 13.0,
+        "max": 97.0,
+        "mean": 64.34906315058987,
+        "percentiles": {
+          "p1": 25.0,
+          "p5": 36.0,
+          "p10": 42.0,
+          "p25": 54.0,
+          "p50": 67.0,
+          "p75": 76.0,
+          "p90": 82.0,
+          "p95": 86.0,
+          "p99": 90.0
+        }
+      },
+      "glint": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.0,
+        "max": 98.0,
+        "mean": 41.25759092425759,
+        "percentiles": {
+          "p1": 4.0,
+          "p5": 7.0,
+          "p10": 10.0,
+          "p25": 19.0,
+          "p50": 38.0,
+          "p75": 62.0,
+          "p90": 78.0,
+          "p95": 85.0,
+          "p99": 91.0
+        }
+      },
+      "feret": {
+        "n_valid": 11326,
+        "n_missing": 10,
+        "min": 0.0,
+        "max": 97.0,
+        "mean": 39.812555182765315,
+        "percentiles": {
+          "p1": 1.0,
+          "p5": 2.0,
+          "p10": 4.0,
+          "p25": 12.0,
+          "p50": 39.0,
+          "p75": 65.0,
+          "p90": 79.0,
+          "p95": 84.0,
+          "p99": 90.0
+        }
+      }
+    }
+  },
+  "feret_native": {
+    "BackgroundUniformity": {
+      "column": "BackgroundUniformity.native",
+      "direction": "high_is_worse",
+      "n_valid": 11324,
+      "n_missing": 12,
+      "min": 0.244278,
+      "max": 710.325711,
+      "mean": 70.65278846891557,
+      "percentiles": {
+        "p1": 6.14967118,
+        "p5": 15.5705968,
+        "p10": 24.2545594,
+        "p25": 43.419146500000004,
+        "p50": 66.14712349999999,
+        "p75": 90.4147845,
+        "p90": 116.79808790000001,
+        "p95": 141.0049844,
+        "p99": 203.90178570000003
+      }
+    },
+    "LuminanceMean": {
+      "column": "LuminanceMean.native",
+      "direction": "two_sided",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.019353,
+      "max": 0.625395,
+      "mean": 0.1455091395020307,
+      "percentiles": {
+        "p1": 0.04182975,
+        "p5": 0.063141,
+        "p10": 0.07818900000000001,
+        "p25": 0.10835625,
+        "p50": 0.1435495,
+        "p75": 0.177778,
+        "p90": 0.208607,
+        "p95": 0.22986575,
+        "p99": 0.30034625
+      }
+    },
+    "LuminanceVariance": {
+      "column": "LuminanceVariance.native",
+      "direction": "two_sided",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 5.2e-05,
+      "max": 0.191993,
+      "mean": 0.010196011036553064,
+      "percentiles": {
+        "p1": 0.0004615,
+        "p5": 0.001249,
+        "p10": 0.002114,
+        "p25": 0.004385,
+        "p50": 0.007781,
+        "p75": 0.013484000000000001,
+        "p90": 0.0214105,
+        "p95": 0.026281,
+        "p99": 0.038521
+      }
+    },
+    "DynamicRange": {
+      "column": "DynamicRange.native",
+      "direction": "low_is_worse",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 2.629751,
+      "max": 7.6237,
+      "mean": 5.8336039858732125,
+      "percentiles": {
+        "p1": 3.8585582499999997,
+        "p5": 4.51890575,
+        "p10": 4.892613,
+        "p25": 5.42764175,
+        "p50": 5.9800135,
+        "p75": 6.3376475,
+        "p90": 6.5728694999999995,
+        "p95": 6.706456,
+        "p99": 6.9861137499999995
+      }
+    },
+    "NoCompressionArtifacts": {
+      "column": "NoCompressionArtifacts.native",
+      "direction": "low_is_worse",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.913879,
+      "max": 1.00572,
+      "mean": 0.9933991523044323,
+      "percentiles": {
+        "p1": 0.9825757500000001,
+        "p5": 0.988074,
+        "p10": 0.9897415,
+        "p25": 0.99185175,
+        "p50": 0.9937845000000001,
+        "p75": 0.9955125,
+        "p90": 0.996965,
+        "p95": 0.99788575,
+        "p99": 0.99947325
+      }
+    }
+  },
+  "glint_pose": {
+    "HeadPoseYawFrontal": {
+      "column": "HeadPoseYawFrontal.native",
+      "unit": "degrees",
+      "signed": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": -84.547055,
+        "max": 90.0,
+        "mean": -0.371781060627294,
+        "percentiles": {
+          "p1": -48.37209215,
+          "p5": -30.988849499999997,
+          "p10": -22.8829159,
+          "p25": -10.66937775,
+          "p50": -0.3667165,
+          "p75": 9.76794,
+          "p90": 22.273774600000007,
+          "p95": 30.541648249999998,
+          "p99": 47.390611210000074
+        }
+      },
+      "absolute": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.000119,
+        "max": 90.0,
+        "mean": 13.651166476042707,
+        "percentiles": {
+          "p1": 0.14233774000000002,
+          "p5": 0.7141807,
+          "p10": 1.4336613,
+          "p25": 4.0451577499999996,
+          "p50": 10.252310000000001,
+          "p75": 19.9095055,
+          "p90": 30.792977600000007,
+          "p95": 38.2678734,
+          "p99": 54.20291784000005
+        }
+      }
+    },
+    "HeadPosePitchFrontal": {
+      "column": "HeadPosePitchFrontal.native",
+      "unit": "degrees",
+      "signed": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": -174.225977,
+        "max": 54.40643,
+        "mean": 5.33261390950951,
+        "percentiles": {
+          "p1": -17.3519014,
+          "p5": -8.44501035,
+          "p10": -4.8318406,
+          "p25": 0.11047799999999999,
+          "p50": 5.202297,
+          "p75": 10.5639815,
+          "p90": 15.861127300000017,
+          "p95": 19.468972249999997,
+          "p99": 27.150936460000043
+        }
+      },
+      "absolute": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.000429,
+        "max": 174.225977,
+        "mean": 7.963247664197531,
+        "percentiles": {
+          "p1": 0.13016502,
+          "p5": 0.62954435,
+          "p10": 1.2268137000000001,
+          "p25": 3.08850275,
+          "p50": 6.536576,
+          "p75": 11.3027095,
+          "p90": 16.5228793,
+          "p95": 20.090087349999997,
+          "p99": 27.53736982
+        }
+      }
+    },
+    "HeadPoseRollFrontal": {
+      "column": "HeadPoseRollFrontal.native",
+      "unit": "degrees",
+      "signed": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": -77.508701,
+        "max": 64.840284,
+        "mean": 0.1846473830830831,
+        "percentiles": {
+          "p1": -6.900637720000001,
+          "p5": -3.5383440499999996,
+          "p10": -2.3737218,
+          "p25": -0.982423,
+          "p50": 0.16414299999999998,
+          "p75": 1.33272475,
+          "p90": 2.801837600000002,
+          "p95": 4.0579813499999995,
+          "p99": 7.400348960000005
+        }
+      },
+      "absolute": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.0,
+        "max": 77.508701,
+        "mean": 1.7262479800133463,
+        "percentiles": {
+          "p1": 0.01816649,
+          "p5": 0.09913905,
+          "p10": 0.2019481,
+          "p25": 0.5205025000000001,
+          "p50": 1.162366,
+          "p75": 2.2355125,
+          "p90": 3.824882700000003,
+          "p95": 5.1480694,
+          "p99": 8.977581440000035
+        }
+      }
+    }
+  },
+  "feret_rest": {
+    "IlluminationUniformity": {
+      "column": "IlluminationUniformity.scalar",
+      "n_valid": 11325,
+      "n_missing": 11,
+      "min": 0.0,
+      "max": 99.0,
+      "mean": 69.33801324503311,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 33.0,
+        "p10": 46.0,
+        "p25": 61.0,
+        "p50": 73.0,
+        "p75": 83.0,
+        "p90": 89.0,
+        "p95": 92.0,
+        "p99": 94.0
+      }
+    },
+    "UnderExposurePrevention": {
+      "column": "UnderExposurePrevention.scalar",
+      "n_valid": 11323,
+      "n_missing": 13,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 92.34134063410757,
+      "percentiles": {
+        "p1": 1.0,
+        "p5": 16.0,
+        "p10": 82.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "OverExposurePrevention": {
+      "column": "OverExposurePrevention.scalar",
+      "n_valid": 11323,
+      "n_missing": 13,
+      "min": 2.0,
+      "max": 100.0,
+      "mean": 98.47081162236157,
+      "percentiles": {
+        "p1": 69.0,
+        "p5": 93.0,
+        "p10": 97.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "Sharpness": {
+      "column": "Sharpness.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 1.0,
+      "max": 100.0,
+      "mean": 95.51968921066573,
+      "percentiles": {
+        "p1": 45.0,
+        "p5": 78.0,
+        "p10": 91.0,
+        "p25": 96.0,
+        "p50": 98.0,
+        "p75": 99.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "NaturalColour": {
+      "column": "NaturalColour.scalar",
+      "n_valid": 11325,
+      "n_missing": 11,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 97.81289183222958,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "SingleFacePresent": {
+      "column": "SingleFacePresent.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 27.0,
+      "max": 100.0,
+      "mean": 99.02639943492848,
+      "percentiles": {
+        "p1": 82.0,
+        "p5": 89.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "EyesOpen": {
+      "column": "EyesOpen.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 20.0,
+      "max": 100.0,
+      "mean": 93.6576019777503,
+      "percentiles": {
+        "p1": 43.0,
+        "p5": 65.0,
+        "p10": 77.0,
+        "p25": 95.0,
+        "p50": 99.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MouthClosed": {
+      "column": "MouthClosed.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 97.0,
+      "mean": 92.40164223909589,
+      "percentiles": {
+        "p1": 44.0,
+        "p5": 80.0,
+        "p10": 86.0,
+        "p25": 93.0,
+        "p50": 96.0,
+        "p75": 96.0,
+        "p90": 96.0,
+        "p95": 96.0,
+        "p99": 97.0
+      }
+    },
+    "EyesVisible": {
+      "column": "EyesVisible.scalar",
+      "n_valid": 10841,
+      "n_missing": 495,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 93.28115487501152,
+      "percentiles": {
+        "p1": 29.400000000000006,
+        "p5": 66.0,
+        "p10": 83.0,
+        "p25": 92.0,
+        "p50": 99.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MouthOcclusionPrevention": {
+      "column": "MouthOcclusionPrevention.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 97.1787921596327,
+      "percentiles": {
+        "p1": 25.25,
+        "p5": 87.0,
+        "p10": 95.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "FaceOcclusionPrevention": {
+      "column": "FaceOcclusionPrevention.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 93.20510330213668,
+      "percentiles": {
+        "p1": 38.0,
+        "p5": 78.0,
+        "p10": 86.0,
+        "p25": 91.0,
+        "p50": 96.0,
+        "p75": 99.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "InterEyeDistance": {
+      "column": "InterEyeDistance.scalar",
+      "n_valid": 10841,
+      "n_missing": 495,
+      "min": 9.0,
+      "max": 100.0,
+      "mean": 93.14934046674661,
+      "percentiles": {
+        "p1": 56.0,
+        "p5": 75.0,
+        "p10": 85.0,
+        "p25": 92.0,
+        "p50": 96.0,
+        "p75": 98.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "HeadSize": {
+      "column": "HeadSize.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 12.121313791276709,
+      "percentiles": {
+        "p1": 1.0,
+        "p5": 1.0,
+        "p10": 2.0,
+        "p25": 5.0,
+        "p50": 8.0,
+        "p75": 14.0,
+        "p90": 23.0,
+        "p95": 37.0,
+        "p99": 80.0
+      }
+    },
+    "LeftwardCropOfFace": {
+      "column": "LeftwardCropOfFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 20.0,
+      "max": 100.0,
+      "mean": 99.97368885749603,
+      "percentiles": {
+        "p1": 100.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "RightwardCropOfFace": {
+      "column": "RightwardCropOfFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 4.0,
+      "max": 100.0,
+      "mean": 99.9902878333039,
+      "percentiles": {
+        "p1": 100.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MarginAboveTheFace": {
+      "column": "MarginAboveTheFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 58.57805050326682,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 3.0,
+        "p10": 8.0,
+        "p25": 27.0,
+        "p50": 64.0,
+        "p75": 92.0,
+        "p90": 99.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MarginBelowTheFace": {
+      "column": "MarginBelowTheFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 68.5344340455589,
+      "percentiles": {
+        "p1": 1.0,
+        "p5": 6.0,
+        "p10": 14.0,
+        "p25": 41.0,
+        "p50": 83.0,
+        "p75": 98.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "ExpressionNeutrality": {
+      "column": "ExpressionNeutrality.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 6.0,
+      "max": 99.0,
+      "mean": 74.62078403672965,
+      "percentiles": {
+        "p1": 9.0,
+        "p5": 13.0,
+        "p10": 22.0,
+        "p25": 66.0,
+        "p50": 85.0,
+        "p75": 94.0,
+        "p90": 98.0,
+        "p95": 98.0,
+        "p99": 99.0
+      }
+    },
+    "NoHeadCoverings": {
+      "column": "NoHeadCoverings.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 98.24713049620343,
+      "percentiles": {
+        "p1": 15.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    }
+  },
+  "errors_minus1": {
+    "cfd": [
+      {
+        "component": "BackgroundUniformity",
+        "n_errors": 0
+      },
+      {
+        "component": "DynamicRange",
+        "n_errors": 0
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "n_errors": 0
+      },
+      {
+        "component": "EyesOpen",
+        "n_errors": 0
+      },
+      {
+        "component": "EyesVisible",
+        "n_errors": 0
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadPosePitchFrontal",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadPoseRollFrontal",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadPoseYawFrontal",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadSize",
+        "n_errors": 0
+      },
+      {
+        "component": "IlluminationUniformity",
+        "n_errors": 0
+      },
+      {
+        "component": "InterEyeDistance",
+        "n_errors": 0
+      },
+      {
+        "component": "LeftwardCropOfFace",
+        "n_errors": 0
+      },
+      {
+        "component": "LuminanceMean",
+        "n_errors": 0
+      },
+      {
+        "component": "LuminanceVariance",
+        "n_errors": 0
+      },
+      {
+        "component": "MarginAboveTheFace",
+        "n_errors": 0
+      },
+      {
+        "component": "MarginBelowTheFace",
+        "n_errors": 0
+      },
+      {
+        "component": "MouthClosed",
+        "n_errors": 0
+      },
+      {
+        "component": "MouthOcclusionPrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "NaturalColour",
+        "n_errors": 0
+      },
+      {
+        "component": "NoCompressionArtifacts",
+        "n_errors": 0
+      },
+      {
+        "component": "NoHeadCoverings",
+        "n_errors": 0
+      },
+      {
+        "component": "OverExposurePrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "RightwardCropOfFace",
+        "n_errors": 0
+      },
+      {
+        "component": "Sharpness",
+        "n_errors": 0
+      },
+      {
+        "component": "SingleFacePresent",
+        "n_errors": 0
+      },
+      {
+        "component": "UnderExposurePrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "UnifiedQualityScore",
+        "n_errors": 0
+      }
+    ],
+    "glint": [
+      {
+        "component": "BackgroundUniformity",
+        "n_errors": 61
+      },
+      {
+        "component": "DynamicRange",
+        "n_errors": 30
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "n_errors": 30
+      },
+      {
+        "component": "EyesOpen",
+        "n_errors": 30
+      },
+      {
+        "component": "EyesVisible",
+        "n_errors": 31
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadPosePitchFrontal",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadPoseRollFrontal",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadPoseYawFrontal",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadSize",
+        "n_errors": 30
+      },
+      {
+        "component": "IlluminationUniformity",
+        "n_errors": 30
+      },
+      {
+        "component": "InterEyeDistance",
+        "n_errors": 31
+      },
+      {
+        "component": "LeftwardCropOfFace",
+        "n_errors": 30
+      },
+      {
+        "component": "LuminanceMean",
+        "n_errors": 30
+      },
+      {
+        "component": "LuminanceVariance",
+        "n_errors": 30
+      },
+      {
+        "component": "MarginAboveTheFace",
+        "n_errors": 30
+      },
+      {
+        "component": "MarginBelowTheFace",
+        "n_errors": 30
+      },
+      {
+        "component": "MouthClosed",
+        "n_errors": 30
+      },
+      {
+        "component": "MouthOcclusionPrevention",
+        "n_errors": 30
+      },
+      {
+        "component": "NaturalColour",
+        "n_errors": 30
+      },
+      {
+        "component": "NoCompressionArtifacts",
+        "n_errors": 30
+      },
+      {
+        "component": "NoHeadCoverings",
+        "n_errors": 30
+      },
+      {
+        "component": "OverExposurePrevention",
+        "n_errors": 460
+      },
+      {
+        "component": "RightwardCropOfFace",
+        "n_errors": 30
+      },
+      {
+        "component": "Sharpness",
+        "n_errors": 30
+      },
+      {
+        "component": "SingleFacePresent",
+        "n_errors": 30
+      },
+      {
+        "component": "UnderExposurePrevention",
+        "n_errors": 460
+      },
+      {
+        "component": "UnifiedQualityScore",
+        "n_errors": 30
+      }
+    ],
+    "feret": [
+      {
+        "component": "BackgroundUniformity",
+        "n_errors": 12
+      },
+      {
+        "component": "DynamicRange",
+        "n_errors": 10
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "n_errors": 10
+      },
+      {
+        "component": "EyesOpen",
+        "n_errors": 10
+      },
+      {
+        "component": "EyesVisible",
+        "n_errors": 495
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadPosePitchFrontal",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadPoseRollFrontal",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadPoseYawFrontal",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadSize",
+        "n_errors": 10
+      },
+      {
+        "component": "IlluminationUniformity",
+        "n_errors": 11
+      },
+      {
+        "component": "InterEyeDistance",
+        "n_errors": 495
+      },
+      {
+        "component": "LeftwardCropOfFace",
+        "n_errors": 10
+      },
+      {
+        "component": "LuminanceMean",
+        "n_errors": 10
+      },
+      {
+        "component": "LuminanceVariance",
+        "n_errors": 10
+      },
+      {
+        "component": "MarginAboveTheFace",
+        "n_errors": 10
+      },
+      {
+        "component": "MarginBelowTheFace",
+        "n_errors": 10
+      },
+      {
+        "component": "MouthClosed",
+        "n_errors": 10
+      },
+      {
+        "component": "MouthOcclusionPrevention",
+        "n_errors": 10
+      },
+      {
+        "component": "NaturalColour",
+        "n_errors": 11
+      },
+      {
+        "component": "NoCompressionArtifacts",
+        "n_errors": 10
+      },
+      {
+        "component": "NoHeadCoverings",
+        "n_errors": 10
+      },
+      {
+        "component": "OverExposurePrevention",
+        "n_errors": 13
+      },
+      {
+        "component": "RightwardCropOfFace",
+        "n_errors": 10
+      },
+      {
+        "component": "Sharpness",
+        "n_errors": 10
+      },
+      {
+        "component": "SingleFacePresent",
+        "n_errors": 10
+      },
+      {
+        "component": "UnderExposurePrevention",
+        "n_errors": 13
+      },
+      {
+        "component": "UnifiedQualityScore",
+        "n_errors": 10
+      }
+    ]
+  },
+  "tono_calibrated": {
+    "sun/EyesVisible": {
+      "folder": "sun",
+      "component": "EyesVisible",
+      "column": "EyesVisible.scalar",
+      "n_pos": 223,
+      "n_neg_tono": 3568,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 26,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "fpr_tono": 0.0,
+      "fpr_clean": 0.0,
+      "j": 1.0
+    },
+    "light/OverExposure": {
+      "folder": "light",
+      "component": "OverExposure",
+      "column": "OverExposurePrevention.scalar",
+      "n_pos": 68,
+      "n_neg_tono": 3723,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 91,
+      "tpr": 0.8824,
+      "fpr": 0.0097,
+      "fpr_tono": 0.0083,
+      "fpr_clean": 0.0132,
+      "j": 0.8727
+    },
+    "oof/Sharpness": {
+      "folder": "oof",
+      "component": "Sharpness",
+      "column": "Sharpness.scalar",
+      "n_pos": 298,
+      "n_neg_tono": 3493,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 73,
+      "tpr": 0.9866,
+      "fpr": 0.0687,
+      "fpr_tono": 0.0762,
+      "fpr_clean": 0.0507,
+      "j": 0.9179
+    },
+    "cap/NoHeadCoverings": {
+      "folder": "cap",
+      "component": "NoHeadCoverings",
+      "column": "NoHeadCoverings.scalar",
+      "n_pos": 155,
+      "n_neg_tono": 3636,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 46,
+      "tpr": 0.9806,
+      "fpr": 0.0079,
+      "fpr_tono": 0.0088,
+      "fpr_clean": 0.0056,
+      "j": 0.9728
+    },
+    "ce/EyesOpen": {
+      "folder": "ce",
+      "component": "EyesOpen",
+      "column": "EyesOpen.scalar",
+      "n_pos": 166,
+      "n_neg_tono": 3625,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 95,
+      "tpr": 1.0,
+      "fpr": 0.0272,
+      "fpr_tono": 0.0348,
+      "fpr_clean": 0.0083,
+      "j": 0.9728
+    },
+    "ceg/EyesOpen": {
+      "folder": "ceg",
+      "component": "EyesOpen",
+      "column": "EyesOpen.scalar",
+      "n_pos": 125,
+      "n_neg_tono": 3666,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 83,
+      "tpr": 1.0,
+      "fpr": 0.0331,
+      "fpr_tono": 0.045,
+      "fpr_clean": 0.0028,
+      "j": 0.9669
+    },
+    "sm/MouthClosed": {
+      "folder": "sm",
+      "component": "MouthClosed",
+      "column": "MouthClosed.scalar",
+      "n_pos": 303,
+      "n_neg_tono": 3488,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 96,
+      "tpr": 0.8977,
+      "fpr": 0.0734,
+      "fpr_tono": 0.0075,
+      "fpr_clean": 0.2332,
+      "j": 0.8242
+    },
+    "sm/ExpressionNeutrality": {
+      "folder": "sm",
+      "component": "ExpressionNeutrality",
+      "column": "ExpressionNeutrality.scalar",
+      "n_pos": 303,
+      "n_neg_tono": 3488,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 89,
+      "tpr": 0.9571,
+      "fpr": 0.186,
+      "fpr_tono": 0.0843,
+      "fpr_clean": 0.4323,
+      "j": 0.7711
+    },
+    "expos/LuminanceMean": {
+      "folder": "expos",
+      "component": "LuminanceMean",
+      "column": "LuminanceMean.scalar",
+      "n_pos": 309,
+      "n_neg_tono": 3482,
+      "n_neg_clean": 1441,
+      "status": "weak",
+      "threshold": 20,
+      "tpr": 0.4757,
+      "fpr": 0.0339,
+      "fpr_tono": 0.002,
+      "fpr_clean": 0.111,
+      "j": 0.4418
+    },
+    "expos/UnderExposure": {
+      "folder": "expos",
+      "component": "UnderExposure",
+      "column": "UnderExposurePrevention.scalar",
+      "n_pos": 309,
+      "n_neg_tono": 3482,
+      "n_neg_clean": 1441,
+      "status": "no_signal",
+      "threshold": 100,
+      "tpr": 0.2298,
+      "fpr": 0.0037,
+      "fpr_tono": 0.0003,
+      "fpr_clean": 0.0118,
+      "j": 0.2261
+    },
+    "expos/OverExposure": {
+      "folder": "expos",
+      "component": "OverExposure",
+      "column": "OverExposurePrevention.scalar",
+      "n_pos": 309,
+      "n_neg_tono": 3482,
+      "n_neg_clean": 1441,
+      "status": "no_signal",
+      "threshold": 99,
+      "tpr": 0.1003,
+      "fpr": 0.0699,
+      "fpr_tono": 0.0508,
+      "fpr_clean": 0.1159,
+      "j": 0.0304
+    },
+    "sat/NaturalColour": {
+      "folder": "sat",
+      "component": "NaturalColour",
+      "column": "NaturalColour.scalar",
+      "n_pos": 311,
+      "n_neg_tono": 3480,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 100,
+      "tpr": 0.791,
+      "fpr": 0.0039,
+      "fpr_tono": 0.0052,
+      "fpr_clean": 0.0007,
+      "j": 0.7871
+    },
+    "zoom/MarginAbove": {
+      "folder": "zoom",
+      "component": "MarginAbove",
+      "column": "MarginAboveTheFace.scalar",
+      "n_pos": 289,
+      "n_neg_tono": 3502,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 2,
+      "tpr": 0.9965,
+      "fpr": 0.0223,
+      "fpr_tono": 0.0314,
+      "fpr_clean": 0.0,
+      "j": 0.9743
+    }
+  }
+}

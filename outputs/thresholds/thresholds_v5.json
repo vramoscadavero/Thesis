@@ -1,0 +1,2417 @@
+{
+  "meta": {
+    "version": "thresholds_v5",
+    "created": "2026-12-22T12:19:33",
+    "percentiles": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95,
+      99
+    ],
+    "datasets": {
+      "cfd": {
+        "files": [
+          "data/cfd/OFIQ/ofiq_cfd_00000.csv",
+          "data/cfd/OFIQ/ofiq_cfd_00001.csv"
+        ],
+        "n_rows": 1441
+      },
+      "glint": {
+        "files": [
+          "data/glint/ofiq_glint_10000.csv",
+          "data/glint/ofiq_glint_10001.csv",
+          "data/glint/ofiq_glint_10002.csv",
+          "data/glint/ofiq_glint_10003.csv",
+          "data/glint/ofiq_glint_10004.csv",
+          "data/glint/ofiq_glint_10005.csv"
+        ],
+        "n_rows": 30000
+      },
+      "feret": {
+        "files": [
+          "data/feret/OFIQ/ofiq_feret_00000.csv",
+          "data/feret/OFIQ/ofiq_feret_00001.csv",
+          "data/feret/OFIQ/ofiq_feret_00002.csv"
+        ],
+        "n_rows": 11336
+      }
+    },
+    "convention": "All thresholds are RELATIVE (percentiles of a dataset), not ICAO limits. Scalar: 0-100, 100 = best, so low percentiles are the candidate 'bad' thresholds. Native: see 'direction'. Pose: degrees, use the absolute percentiles.",
+    "tono": {
+      "rule": "fact fires when <component>.scalar < threshold",
+      "min_tpr": 0.7,
+      "max_fpr": 0.2,
+      "max_fpr_clean": 0.2,
+      "negatives": "other TONO folders + CFD images (neutral CFD only for expression components, if metadata given)",
+      "ties": "thresholds with J within 0.005 of the best are tied: the middle one is chosen",
+      "caveat": "threshold chosen and measured on the same data (no subject split); TONO negatives are other defect folders, so FPR is pessimistic"
+    }
+  },
+  "uqs": {
+    "column": "UnifiedQualityScore.scalar",
+    "pooled": {
+      "n_valid": 42737,
+      "n_missing": 40,
+      "min": 0.0,
+      "max": 98.0,
+      "mean": 41.653227882162994,
+      "percentiles": {
+        "p1": 2.0,
+        "p5": 5.0,
+        "p10": 8.0,
+        "p25": 18.0,
+        "p50": 39.0,
+        "p75": 64.0,
+        "p90": 79.0,
+        "p95": 84.0,
+        "p99": 91.0
+      }
+    },
+    "per_dataset": {
+      "cfd": {
+        "n_valid": 1441,
+        "n_missing": 0,
+        "min": 13.0,
+        "max": 97.0,
+        "mean": 64.34906315058987,
+        "percentiles": {
+          "p1": 25.0,
+          "p5": 36.0,
+          "p10": 42.0,
+          "p25": 54.0,
+          "p50": 67.0,
+          "p75": 76.0,
+          "p90": 82.0,
+          "p95": 86.0,
+          "p99": 90.0
+        }
+      },
+      "glint": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.0,
+        "max": 98.0,
+        "mean": 41.25759092425759,
+        "percentiles": {
+          "p1": 4.0,
+          "p5": 7.0,
+          "p10": 10.0,
+          "p25": 19.0,
+          "p50": 38.0,
+          "p75": 62.0,
+          "p90": 78.0,
+          "p95": 85.0,
+          "p99": 91.0
+        }
+      },
+      "feret": {
+        "n_valid": 11326,
+        "n_missing": 10,
+        "min": 0.0,
+        "max": 97.0,
+        "mean": 39.812555182765315,
+        "percentiles": {
+          "p1": 1.0,
+          "p5": 2.0,
+          "p10": 4.0,
+          "p25": 12.0,
+          "p50": 39.0,
+          "p75": 65.0,
+          "p90": 79.0,
+          "p95": 84.0,
+          "p99": 90.0
+        }
+      }
+    }
+  },
+  "feret_native": {
+    "BackgroundUniformity": {
+      "column": "BackgroundUniformity.native",
+      "direction": "high_is_worse",
+      "n_valid": 11324,
+      "n_missing": 12,
+      "min": 0.244278,
+      "max": 710.325711,
+      "mean": 70.65278846891557,
+      "percentiles": {
+        "p1": 6.14967118,
+        "p5": 15.5705968,
+        "p10": 24.2545594,
+        "p25": 43.419146500000004,
+        "p50": 66.14712349999999,
+        "p75": 90.4147845,
+        "p90": 116.79808790000001,
+        "p95": 141.0049844,
+        "p99": 203.90178570000003
+      }
+    },
+    "LuminanceMean": {
+      "column": "LuminanceMean.native",
+      "direction": "two_sided",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.019353,
+      "max": 0.625395,
+      "mean": 0.1455091395020307,
+      "percentiles": {
+        "p1": 0.04182975,
+        "p5": 0.063141,
+        "p10": 0.07818900000000001,
+        "p25": 0.10835625,
+        "p50": 0.1435495,
+        "p75": 0.177778,
+        "p90": 0.208607,
+        "p95": 0.22986575,
+        "p99": 0.30034625
+      }
+    },
+    "LuminanceVariance": {
+      "column": "LuminanceVariance.native",
+      "direction": "two_sided",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 5.2e-05,
+      "max": 0.191993,
+      "mean": 0.010196011036553064,
+      "percentiles": {
+        "p1": 0.0004615,
+        "p5": 0.001249,
+        "p10": 0.002114,
+        "p25": 0.004385,
+        "p50": 0.007781,
+        "p75": 0.013484000000000001,
+        "p90": 0.0214105,
+        "p95": 0.026281,
+        "p99": 0.038521
+      }
+    },
+    "DynamicRange": {
+      "column": "DynamicRange.native",
+      "direction": "low_is_worse",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 2.629751,
+      "max": 7.6237,
+      "mean": 5.8336039858732125,
+      "percentiles": {
+        "p1": 3.8585582499999997,
+        "p5": 4.51890575,
+        "p10": 4.892613,
+        "p25": 5.42764175,
+        "p50": 5.9800135,
+        "p75": 6.3376475,
+        "p90": 6.5728694999999995,
+        "p95": 6.706456,
+        "p99": 6.9861137499999995
+      }
+    },
+    "NoCompressionArtifacts": {
+      "column": "NoCompressionArtifacts.native",
+      "direction": "low_is_worse",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.913879,
+      "max": 1.00572,
+      "mean": 0.9933991523044323,
+      "percentiles": {
+        "p1": 0.9825757500000001,
+        "p5": 0.988074,
+        "p10": 0.9897415,
+        "p25": 0.99185175,
+        "p50": 0.9937845000000001,
+        "p75": 0.9955125,
+        "p90": 0.996965,
+        "p95": 0.99788575,
+        "p99": 0.99947325
+      }
+    }
+  },
+  "glint_pose": {
+    "HeadPoseYawFrontal": {
+      "column": "HeadPoseYawFrontal.native",
+      "unit": "degrees",
+      "signed": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": -84.547055,
+        "max": 90.0,
+        "mean": -0.371781060627294,
+        "percentiles": {
+          "p1": -48.37209215,
+          "p5": -30.988849499999997,
+          "p10": -22.8829159,
+          "p25": -10.66937775,
+          "p50": -0.3667165,
+          "p75": 9.76794,
+          "p90": 22.273774600000007,
+          "p95": 30.541648249999998,
+          "p99": 47.390611210000074
+        }
+      },
+      "absolute": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.000119,
+        "max": 90.0,
+        "mean": 13.651166476042707,
+        "percentiles": {
+          "p1": 0.14233774000000002,
+          "p5": 0.7141807,
+          "p10": 1.4336613,
+          "p25": 4.0451577499999996,
+          "p50": 10.252310000000001,
+          "p75": 19.9095055,
+          "p90": 30.792977600000007,
+          "p95": 38.2678734,
+          "p99": 54.20291784000005
+        }
+      }
+    },
+    "HeadPosePitchFrontal": {
+      "column": "HeadPosePitchFrontal.native",
+      "unit": "degrees",
+      "signed": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": -174.225977,
+        "max": 54.40643,
+        "mean": 5.33261390950951,
+        "percentiles": {
+          "p1": -17.3519014,
+          "p5": -8.44501035,
+          "p10": -4.8318406,
+          "p25": 0.11047799999999999,
+          "p50": 5.202297,
+          "p75": 10.5639815,
+          "p90": 15.861127300000017,
+          "p95": 19.468972249999997,
+          "p99": 27.150936460000043
+        }
+      },
+      "absolute": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.000429,
+        "max": 174.225977,
+        "mean": 7.963247664197531,
+        "percentiles": {
+          "p1": 0.13016502,
+          "p5": 0.62954435,
+          "p10": 1.2268137000000001,
+          "p25": 3.08850275,
+          "p50": 6.536576,
+          "p75": 11.3027095,
+          "p90": 16.5228793,
+          "p95": 20.090087349999997,
+          "p99": 27.53736982
+        }
+      }
+    },
+    "HeadPoseRollFrontal": {
+      "column": "HeadPoseRollFrontal.native",
+      "unit": "degrees",
+      "signed": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": -77.508701,
+        "max": 64.840284,
+        "mean": 0.1846473830830831,
+        "percentiles": {
+          "p1": -6.900637720000001,
+          "p5": -3.5383440499999996,
+          "p10": -2.3737218,
+          "p25": -0.982423,
+          "p50": 0.16414299999999998,
+          "p75": 1.33272475,
+          "p90": 2.801837600000002,
+          "p95": 4.0579813499999995,
+          "p99": 7.400348960000005
+        }
+      },
+      "absolute": {
+        "n_valid": 29970,
+        "n_missing": 30,
+        "min": 0.0,
+        "max": 77.508701,
+        "mean": 1.7262479800133463,
+        "percentiles": {
+          "p1": 0.01816649,
+          "p5": 0.09913905,
+          "p10": 0.2019481,
+          "p25": 0.5205025000000001,
+          "p50": 1.162366,
+          "p75": 2.2355125,
+          "p90": 3.824882700000003,
+          "p95": 5.1480694,
+          "p99": 8.977581440000035
+        }
+      }
+    }
+  },
+  "feret_rest": {
+    "IlluminationUniformity": {
+      "column": "IlluminationUniformity.scalar",
+      "n_valid": 11325,
+      "n_missing": 11,
+      "min": 0.0,
+      "max": 99.0,
+      "mean": 69.33801324503311,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 33.0,
+        "p10": 46.0,
+        "p25": 61.0,
+        "p50": 73.0,
+        "p75": 83.0,
+        "p90": 89.0,
+        "p95": 92.0,
+        "p99": 94.0
+      }
+    },
+    "UnderExposurePrevention": {
+      "column": "UnderExposurePrevention.scalar",
+      "n_valid": 11323,
+      "n_missing": 13,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 92.34134063410757,
+      "percentiles": {
+        "p1": 1.0,
+        "p5": 16.0,
+        "p10": 82.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "OverExposurePrevention": {
+      "column": "OverExposurePrevention.scalar",
+      "n_valid": 11323,
+      "n_missing": 13,
+      "min": 2.0,
+      "max": 100.0,
+      "mean": 98.47081162236157,
+      "percentiles": {
+        "p1": 69.0,
+        "p5": 93.0,
+        "p10": 97.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "Sharpness": {
+      "column": "Sharpness.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 1.0,
+      "max": 100.0,
+      "mean": 95.51968921066573,
+      "percentiles": {
+        "p1": 45.0,
+        "p5": 78.0,
+        "p10": 91.0,
+        "p25": 96.0,
+        "p50": 98.0,
+        "p75": 99.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "NaturalColour": {
+      "column": "NaturalColour.scalar",
+      "n_valid": 11325,
+      "n_missing": 11,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 97.81289183222958,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "SingleFacePresent": {
+      "column": "SingleFacePresent.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 27.0,
+      "max": 100.0,
+      "mean": 99.02639943492848,
+      "percentiles": {
+        "p1": 82.0,
+        "p5": 89.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "EyesOpen": {
+      "column": "EyesOpen.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 20.0,
+      "max": 100.0,
+      "mean": 93.6576019777503,
+      "percentiles": {
+        "p1": 43.0,
+        "p5": 65.0,
+        "p10": 77.0,
+        "p25": 95.0,
+        "p50": 99.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MouthClosed": {
+      "column": "MouthClosed.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 97.0,
+      "mean": 92.40164223909589,
+      "percentiles": {
+        "p1": 44.0,
+        "p5": 80.0,
+        "p10": 86.0,
+        "p25": 93.0,
+        "p50": 96.0,
+        "p75": 96.0,
+        "p90": 96.0,
+        "p95": 96.0,
+        "p99": 97.0
+      }
+    },
+    "EyesVisible": {
+      "column": "EyesVisible.scalar",
+      "n_valid": 10841,
+      "n_missing": 495,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 93.28115487501152,
+      "percentiles": {
+        "p1": 29.400000000000006,
+        "p5": 66.0,
+        "p10": 83.0,
+        "p25": 92.0,
+        "p50": 99.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MouthOcclusionPrevention": {
+      "column": "MouthOcclusionPrevention.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 97.1787921596327,
+      "percentiles": {
+        "p1": 25.25,
+        "p5": 87.0,
+        "p10": 95.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "FaceOcclusionPrevention": {
+      "column": "FaceOcclusionPrevention.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 93.20510330213668,
+      "percentiles": {
+        "p1": 38.0,
+        "p5": 78.0,
+        "p10": 86.0,
+        "p25": 91.0,
+        "p50": 96.0,
+        "p75": 99.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "InterEyeDistance": {
+      "column": "InterEyeDistance.scalar",
+      "n_valid": 10841,
+      "n_missing": 495,
+      "min": 9.0,
+      "max": 100.0,
+      "mean": 93.14934046674661,
+      "percentiles": {
+        "p1": 56.0,
+        "p5": 75.0,
+        "p10": 85.0,
+        "p25": 92.0,
+        "p50": 96.0,
+        "p75": 98.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "HeadSize": {
+      "column": "HeadSize.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 12.121313791276709,
+      "percentiles": {
+        "p1": 1.0,
+        "p5": 1.0,
+        "p10": 2.0,
+        "p25": 5.0,
+        "p50": 8.0,
+        "p75": 14.0,
+        "p90": 23.0,
+        "p95": 37.0,
+        "p99": 80.0
+      }
+    },
+    "LeftwardCropOfFace": {
+      "column": "LeftwardCropOfFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 20.0,
+      "max": 100.0,
+      "mean": 99.97368885749603,
+      "percentiles": {
+        "p1": 100.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "RightwardCropOfFace": {
+      "column": "RightwardCropOfFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 4.0,
+      "max": 100.0,
+      "mean": 99.9902878333039,
+      "percentiles": {
+        "p1": 100.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MarginAboveTheFace": {
+      "column": "MarginAboveTheFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 58.57805050326682,
+      "percentiles": {
+        "p1": 0.0,
+        "p5": 3.0,
+        "p10": 8.0,
+        "p25": 27.0,
+        "p50": 64.0,
+        "p75": 92.0,
+        "p90": 99.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "MarginBelowTheFace": {
+      "column": "MarginBelowTheFace.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 68.5344340455589,
+      "percentiles": {
+        "p1": 1.0,
+        "p5": 6.0,
+        "p10": 14.0,
+        "p25": 41.0,
+        "p50": 83.0,
+        "p75": 98.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    },
+    "ExpressionNeutrality": {
+      "column": "ExpressionNeutrality.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 6.0,
+      "max": 99.0,
+      "mean": 74.62078403672965,
+      "percentiles": {
+        "p1": 9.0,
+        "p5": 13.0,
+        "p10": 22.0,
+        "p25": 66.0,
+        "p50": 85.0,
+        "p75": 94.0,
+        "p90": 98.0,
+        "p95": 98.0,
+        "p99": 99.0
+      }
+    },
+    "NoHeadCoverings": {
+      "column": "NoHeadCoverings.scalar",
+      "n_valid": 11326,
+      "n_missing": 10,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 98.24713049620343,
+      "percentiles": {
+        "p1": 15.0,
+        "p5": 100.0,
+        "p10": 100.0,
+        "p25": 100.0,
+        "p50": 100.0,
+        "p75": 100.0,
+        "p90": 100.0,
+        "p95": 100.0,
+        "p99": 100.0
+      }
+    }
+  },
+  "errors_minus1": {
+    "cfd": [
+      {
+        "component": "BackgroundUniformity",
+        "n_errors": 0
+      },
+      {
+        "component": "DynamicRange",
+        "n_errors": 0
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "n_errors": 0
+      },
+      {
+        "component": "EyesOpen",
+        "n_errors": 0
+      },
+      {
+        "component": "EyesVisible",
+        "n_errors": 0
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadPosePitchFrontal",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadPoseRollFrontal",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadPoseYawFrontal",
+        "n_errors": 0
+      },
+      {
+        "component": "HeadSize",
+        "n_errors": 0
+      },
+      {
+        "component": "IlluminationUniformity",
+        "n_errors": 0
+      },
+      {
+        "component": "InterEyeDistance",
+        "n_errors": 0
+      },
+      {
+        "component": "LeftwardCropOfFace",
+        "n_errors": 0
+      },
+      {
+        "component": "LuminanceMean",
+        "n_errors": 0
+      },
+      {
+        "component": "LuminanceVariance",
+        "n_errors": 0
+      },
+      {
+        "component": "MarginAboveTheFace",
+        "n_errors": 0
+      },
+      {
+        "component": "MarginBelowTheFace",
+        "n_errors": 0
+      },
+      {
+        "component": "MouthClosed",
+        "n_errors": 0
+      },
+      {
+        "component": "MouthOcclusionPrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "NaturalColour",
+        "n_errors": 0
+      },
+      {
+        "component": "NoCompressionArtifacts",
+        "n_errors": 0
+      },
+      {
+        "component": "NoHeadCoverings",
+        "n_errors": 0
+      },
+      {
+        "component": "OverExposurePrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "RightwardCropOfFace",
+        "n_errors": 0
+      },
+      {
+        "component": "Sharpness",
+        "n_errors": 0
+      },
+      {
+        "component": "SingleFacePresent",
+        "n_errors": 0
+      },
+      {
+        "component": "UnderExposurePrevention",
+        "n_errors": 0
+      },
+      {
+        "component": "UnifiedQualityScore",
+        "n_errors": 0
+      }
+    ],
+    "glint": [
+      {
+        "component": "BackgroundUniformity",
+        "n_errors": 61
+      },
+      {
+        "component": "DynamicRange",
+        "n_errors": 30
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "n_errors": 30
+      },
+      {
+        "component": "EyesOpen",
+        "n_errors": 30
+      },
+      {
+        "component": "EyesVisible",
+        "n_errors": 31
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadPosePitchFrontal",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadPoseRollFrontal",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadPoseYawFrontal",
+        "n_errors": 30
+      },
+      {
+        "component": "HeadSize",
+        "n_errors": 30
+      },
+      {
+        "component": "IlluminationUniformity",
+        "n_errors": 30
+      },
+      {
+        "component": "InterEyeDistance",
+        "n_errors": 31
+      },
+      {
+        "component": "LeftwardCropOfFace",
+        "n_errors": 30
+      },
+      {
+        "component": "LuminanceMean",
+        "n_errors": 30
+      },
+      {
+        "component": "LuminanceVariance",
+        "n_errors": 30
+      },
+      {
+        "component": "MarginAboveTheFace",
+        "n_errors": 30
+      },
+      {
+        "component": "MarginBelowTheFace",
+        "n_errors": 30
+      },
+      {
+        "component": "MouthClosed",
+        "n_errors": 30
+      },
+      {
+        "component": "MouthOcclusionPrevention",
+        "n_errors": 30
+      },
+      {
+        "component": "NaturalColour",
+        "n_errors": 30
+      },
+      {
+        "component": "NoCompressionArtifacts",
+        "n_errors": 30
+      },
+      {
+        "component": "NoHeadCoverings",
+        "n_errors": 30
+      },
+      {
+        "component": "OverExposurePrevention",
+        "n_errors": 460
+      },
+      {
+        "component": "RightwardCropOfFace",
+        "n_errors": 30
+      },
+      {
+        "component": "Sharpness",
+        "n_errors": 30
+      },
+      {
+        "component": "SingleFacePresent",
+        "n_errors": 30
+      },
+      {
+        "component": "UnderExposurePrevention",
+        "n_errors": 460
+      },
+      {
+        "component": "UnifiedQualityScore",
+        "n_errors": 30
+      }
+    ],
+    "feret": [
+      {
+        "component": "BackgroundUniformity",
+        "n_errors": 12
+      },
+      {
+        "component": "DynamicRange",
+        "n_errors": 10
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "n_errors": 10
+      },
+      {
+        "component": "EyesOpen",
+        "n_errors": 10
+      },
+      {
+        "component": "EyesVisible",
+        "n_errors": 495
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadPosePitchFrontal",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadPoseRollFrontal",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadPoseYawFrontal",
+        "n_errors": 10
+      },
+      {
+        "component": "HeadSize",
+        "n_errors": 10
+      },
+      {
+        "component": "IlluminationUniformity",
+        "n_errors": 11
+      },
+      {
+        "component": "InterEyeDistance",
+        "n_errors": 495
+      },
+      {
+        "component": "LeftwardCropOfFace",
+        "n_errors": 10
+      },
+      {
+        "component": "LuminanceMean",
+        "n_errors": 10
+      },
+      {
+        "component": "LuminanceVariance",
+        "n_errors": 10
+      },
+      {
+        "component": "MarginAboveTheFace",
+        "n_errors": 10
+      },
+      {
+        "component": "MarginBelowTheFace",
+        "n_errors": 10
+      },
+      {
+        "component": "MouthClosed",
+        "n_errors": 10
+      },
+      {
+        "component": "MouthOcclusionPrevention",
+        "n_errors": 10
+      },
+      {
+        "component": "NaturalColour",
+        "n_errors": 11
+      },
+      {
+        "component": "NoCompressionArtifacts",
+        "n_errors": 10
+      },
+      {
+        "component": "NoHeadCoverings",
+        "n_errors": 10
+      },
+      {
+        "component": "OverExposurePrevention",
+        "n_errors": 13
+      },
+      {
+        "component": "RightwardCropOfFace",
+        "n_errors": 10
+      },
+      {
+        "component": "Sharpness",
+        "n_errors": 10
+      },
+      {
+        "component": "SingleFacePresent",
+        "n_errors": 10
+      },
+      {
+        "component": "UnderExposurePrevention",
+        "n_errors": 13
+      },
+      {
+        "component": "UnifiedQualityScore",
+        "n_errors": 10
+      }
+    ]
+  },
+  "tono_calibrated": {
+    "sun/EyesVisible": {
+      "folders": [
+        "sun"
+      ],
+      "component": "EyesVisible",
+      "column": "EyesVisible.scalar",
+      "clean_negatives": "all",
+      "n_pos": 223,
+      "n_neg_tono": 3568,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 52,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "fpr_tono": 0.0,
+      "fpr_clean": 0.0,
+      "j": 1.0,
+      "tied_range": [
+        22,
+        82
+      ],
+      "reference": {
+        "50": {
+          "tpr": 1.0,
+          "fpr": 0.0
+        },
+        "70": {
+          "tpr": 1.0,
+          "fpr": 0.0006
+        },
+        "80": {
+          "tpr": 1.0,
+          "fpr": 0.0024
+        },
+        "90": {
+          "tpr": 1.0,
+          "fpr": 0.0202
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 0.0944
+        }
+      }
+    },
+    "light/OverExposure": {
+      "folders": [
+        "light"
+      ],
+      "component": "OverExposure",
+      "column": "OverExposurePrevention.scalar",
+      "clean_negatives": "all",
+      "n_pos": 68,
+      "n_neg_tono": 3723,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 93,
+      "tpr": 0.8824,
+      "fpr": 0.0128,
+      "fpr_tono": 0.0121,
+      "fpr_clean": 0.0146,
+      "j": 0.8696,
+      "tied_range": [
+        91,
+        96
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.75,
+          "fpr": 0.0004
+        },
+        "70": {
+          "tpr": 0.7647,
+          "fpr": 0.0012
+        },
+        "80": {
+          "tpr": 0.7941,
+          "fpr": 0.0033
+        },
+        "90": {
+          "tpr": 0.8676,
+          "fpr": 0.0083
+        },
+        "100": {
+          "tpr": 0.9118,
+          "fpr": 0.1538
+        }
+      }
+    },
+    "oof/Sharpness": {
+      "folders": [
+        "oof"
+      ],
+      "component": "Sharpness",
+      "column": "Sharpness.scalar",
+      "clean_negatives": "all",
+      "n_pos": 298,
+      "n_neg_tono": 3493,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 74,
+      "tpr": 0.9866,
+      "fpr": 0.0705,
+      "fpr_tono": 0.0782,
+      "fpr_clean": 0.052,
+      "j": 0.916,
+      "tied_range": [
+        71,
+        77
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.6611,
+          "fpr": 0.0493
+        },
+        "70": {
+          "tpr": 0.9732,
+          "fpr": 0.0651
+        },
+        "80": {
+          "tpr": 0.9866,
+          "fpr": 0.0776
+        },
+        "90": {
+          "tpr": 0.9966,
+          "fpr": 0.0981
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 0.6398
+        }
+      }
+    },
+    "cap/NoHeadCoverings": {
+      "folders": [
+        "cap"
+      ],
+      "component": "NoHeadCoverings",
+      "column": "NoHeadCoverings.scalar",
+      "clean_negatives": "all",
+      "n_pos": 155,
+      "n_neg_tono": 3636,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 61,
+      "tpr": 0.9806,
+      "fpr": 0.0116,
+      "fpr_tono": 0.014,
+      "fpr_clean": 0.0056,
+      "j": 0.969,
+      "tied_range": [
+        46,
+        86
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.9806,
+          "fpr": 0.0089
+        },
+        "70": {
+          "tpr": 0.9806,
+          "fpr": 0.0132
+        },
+        "80": {
+          "tpr": 0.9871,
+          "fpr": 0.0171
+        },
+        "90": {
+          "tpr": 0.9871,
+          "fpr": 0.0225
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 0.039
+        }
+      }
+    },
+    "ce+ceg/EyesOpen": {
+      "folders": [
+        "ce",
+        "ceg"
+      ],
+      "component": "EyesOpen",
+      "column": "EyesOpen.scalar",
+      "clean_negatives": "all",
+      "n_pos": 291,
+      "n_neg_tono": 3500,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 89,
+      "tpr": 0.9966,
+      "fpr": 0.0014,
+      "fpr_tono": 0.0,
+      "fpr_clean": 0.0049,
+      "j": 0.9951,
+      "tied_range": [
+        80,
+        96
+      ],
+      "tpr_per_folder": {
+        "ce": 0.994,
+        "ceg": 1.0
+      },
+      "reference": {
+        "50": {
+          "tpr": 0.5361,
+          "fpr": 0.0
+        },
+        "70": {
+          "tpr": 0.9656,
+          "fpr": 0.0004
+        },
+        "80": {
+          "tpr": 0.9931,
+          "fpr": 0.0006
+        },
+        "90": {
+          "tpr": 0.9966,
+          "fpr": 0.0014
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 0.1079
+        }
+      }
+    },
+    "sm/MouthClosed": {
+      "folders": [
+        "sm"
+      ],
+      "component": "MouthClosed",
+      "column": "MouthClosed.scalar",
+      "clean_negatives": "neutral_only",
+      "n_pos": 303,
+      "n_neg_tono": 3488,
+      "n_neg_clean": 823,
+      "status": "validated",
+      "threshold": 96,
+      "tpr": 0.8977,
+      "fpr": 0.01,
+      "fpr_tono": 0.0075,
+      "fpr_clean": 0.0207,
+      "j": 0.8877,
+      "tied_range": [
+        96,
+        96
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.0,
+          "fpr": 0.0
+        },
+        "70": {
+          "tpr": 0.0,
+          "fpr": 0.0
+        },
+        "80": {
+          "tpr": 0.0,
+          "fpr": 0.0
+        },
+        "90": {
+          "tpr": 0.5281,
+          "fpr": 0.0007
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 1.0
+        }
+      }
+    },
+    "sm/ExpressionNeutrality": {
+      "folders": [
+        "sm"
+      ],
+      "component": "ExpressionNeutrality",
+      "column": "ExpressionNeutrality.scalar",
+      "clean_negatives": "neutral_only",
+      "n_pos": 303,
+      "n_neg_tono": 3488,
+      "n_neg_clean": 823,
+      "status": "validated",
+      "threshold": 88,
+      "tpr": 0.9472,
+      "fpr": 0.0605,
+      "fpr_tono": 0.0711,
+      "fpr_clean": 0.0158,
+      "j": 0.8867,
+      "tied_range": [
+        86,
+        89
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.5776,
+          "fpr": 0.0039
+        },
+        "70": {
+          "tpr": 0.7954,
+          "fpr": 0.0116
+        },
+        "80": {
+          "tpr": 0.8779,
+          "fpr": 0.0225
+        },
+        "90": {
+          "tpr": 0.967,
+          "fpr": 0.087
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 1.0
+        }
+      }
+    },
+    "expos/LuminanceMean": {
+      "folders": [
+        "expos"
+      ],
+      "component": "LuminanceMean",
+      "column": "LuminanceMean.scalar",
+      "clean_negatives": "all",
+      "n_pos": 309,
+      "n_neg_tono": 3482,
+      "n_neg_clean": 1441,
+      "status": "weak",
+      "threshold": 25,
+      "tpr": 0.4951,
+      "fpr": 0.0544,
+      "fpr_tono": 0.0023,
+      "fpr_clean": 0.1804,
+      "j": 0.4407,
+      "tied_range": [
+        20,
+        26
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.4951,
+          "fpr": 0.1129
+        },
+        "70": {
+          "tpr": 0.4951,
+          "fpr": 0.1682
+        },
+        "80": {
+          "tpr": 0.4951,
+          "fpr": 0.2015
+        },
+        "90": {
+          "tpr": 0.4984,
+          "fpr": 0.2905
+        },
+        "100": {
+          "tpr": 0.9838,
+          "fpr": 0.9915
+        }
+      }
+    },
+    "expos/UnderExposure": {
+      "folders": [
+        "expos"
+      ],
+      "component": "UnderExposure",
+      "column": "UnderExposurePrevention.scalar",
+      "clean_negatives": "all",
+      "n_pos": 309,
+      "n_neg_tono": 3482,
+      "n_neg_clean": 1441,
+      "status": "no_signal",
+      "threshold": 100,
+      "tpr": 0.2298,
+      "fpr": 0.0037,
+      "fpr_tono": 0.0003,
+      "fpr_clean": 0.0118,
+      "j": 0.2261,
+      "tied_range": [
+        100,
+        100
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.0647,
+          "fpr": 0.0002
+        },
+        "70": {
+          "tpr": 0.0809,
+          "fpr": 0.0002
+        },
+        "80": {
+          "tpr": 0.0939,
+          "fpr": 0.0002
+        },
+        "90": {
+          "tpr": 0.1165,
+          "fpr": 0.0004
+        },
+        "100": {
+          "tpr": 0.2298,
+          "fpr": 0.0037
+        }
+      }
+    },
+    "expos/OverExposure": {
+      "folders": [
+        "expos"
+      ],
+      "component": "OverExposure",
+      "column": "OverExposurePrevention.scalar",
+      "clean_negatives": "all",
+      "n_pos": 309,
+      "n_neg_tono": 3482,
+      "n_neg_clean": 1441,
+      "status": "no_signal",
+      "threshold": 99,
+      "tpr": 0.1003,
+      "fpr": 0.0699,
+      "fpr_tono": 0.0508,
+      "fpr_clean": 0.1159,
+      "j": 0.0304,
+      "tied_range": [
+        99,
+        99
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.0065,
+          "fpr": 0.0104
+        },
+        "70": {
+          "tpr": 0.0065,
+          "fpr": 0.0114
+        },
+        "80": {
+          "tpr": 0.0129,
+          "fpr": 0.0136
+        },
+        "90": {
+          "tpr": 0.0162,
+          "fpr": 0.0197
+        },
+        "100": {
+          "tpr": 0.1521,
+          "fpr": 0.1643
+        }
+      }
+    },
+    "sat/NaturalColour": {
+      "folders": [
+        "sat"
+      ],
+      "component": "NaturalColour",
+      "column": "NaturalColour.scalar",
+      "clean_negatives": "all",
+      "n_pos": 311,
+      "n_neg_tono": 3480,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 100,
+      "tpr": 0.791,
+      "fpr": 0.0039,
+      "fpr_tono": 0.0052,
+      "fpr_clean": 0.0007,
+      "j": 0.7871,
+      "tied_range": [
+        100,
+        100
+      ],
+      "reference": {
+        "50": {
+          "tpr": 0.4019,
+          "fpr": 0.0006
+        },
+        "70": {
+          "tpr": 0.4887,
+          "fpr": 0.0006
+        },
+        "80": {
+          "tpr": 0.5145,
+          "fpr": 0.001
+        },
+        "90": {
+          "tpr": 0.5981,
+          "fpr": 0.0018
+        },
+        "100": {
+          "tpr": 0.791,
+          "fpr": 0.0039
+        }
+      }
+    },
+    "zoom/MarginAbove": {
+      "folders": [
+        "zoom"
+      ],
+      "component": "MarginAbove",
+      "column": "MarginAboveTheFace.scalar",
+      "clean_negatives": "all",
+      "n_pos": 289,
+      "n_neg_tono": 3502,
+      "n_neg_clean": 1441,
+      "status": "validated",
+      "threshold": 2,
+      "tpr": 0.9965,
+      "fpr": 0.0223,
+      "fpr_tono": 0.0314,
+      "fpr_clean": 0.0,
+      "j": 0.9743,
+      "tied_range": [
+        2,
+        2
+      ],
+      "reference": {
+        "50": {
+          "tpr": 1.0,
+          "fpr": 0.826
+        },
+        "70": {
+          "tpr": 1.0,
+          "fpr": 0.9345
+        },
+        "80": {
+          "tpr": 1.0,
+          "fpr": 0.9731
+        },
+        "90": {
+          "tpr": 1.0,
+          "fpr": 0.9915
+        },
+        "100": {
+          "tpr": 1.0,
+          "fpr": 0.9998
+        }
+      }
+    }
+  },
+  "tono_scan": {
+    "cap": [
+      {
+        "component": "NoHeadCoverings",
+        "threshold": 61,
+        "tpr": 0.9806,
+        "fpr": 0.0116,
+        "fpr_tono": 0.014,
+        "fpr_clean": 0.0056,
+        "j": 0.969
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 93,
+        "tpr": 1.0,
+        "fpr": 0.6579,
+        "fpr_tono": 0.9186,
+        "fpr_clean": 0.0,
+        "j": 0.3421
+      },
+      {
+        "component": "BackgroundUniformity",
+        "threshold": 89,
+        "tpr": 0.871,
+        "fpr": 0.5519,
+        "fpr_tono": 0.7162,
+        "fpr_clean": 0.1374,
+        "j": 0.3191
+      }
+    ],
+    "ce": [
+      {
+        "component": "EyesOpen",
+        "threshold": 87,
+        "tpr": 0.994,
+        "fpr": 0.0261,
+        "fpr_tono": 0.0345,
+        "fpr_clean": 0.0049,
+        "j": 0.9679
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "threshold": 96,
+        "tpr": 0.9157,
+        "fpr": 0.4013,
+        "fpr_tono": 0.373,
+        "fpr_clean": 0.4726,
+        "j": 0.5144
+      },
+      {
+        "component": "Sharpness",
+        "threshold": 99,
+        "tpr": 0.753,
+        "fpr": 0.379,
+        "fpr_tono": 0.3647,
+        "fpr_clean": 0.415,
+        "j": 0.374
+      }
+    ],
+    "ceg": [
+      {
+        "component": "EyesOpen",
+        "threshold": 90,
+        "tpr": 1.0,
+        "fpr": 0.0337,
+        "fpr_tono": 0.045,
+        "fpr_clean": 0.0049,
+        "j": 0.9663
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "threshold": 97,
+        "tpr": 0.976,
+        "fpr": 0.2166,
+        "fpr_tono": 0.3001,
+        "fpr_clean": 0.0042,
+        "j": 0.7594
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "threshold": 97,
+        "tpr": 0.912,
+        "fpr": 0.4887,
+        "fpr_tono": 0.4798,
+        "fpr_clean": 0.5115,
+        "j": 0.4233
+      }
+    ],
+    "expos": [
+      {
+        "component": "DynamicRange",
+        "threshold": 75,
+        "tpr": 0.4951,
+        "fpr": 0.0288,
+        "fpr_tono": 0.0026,
+        "fpr_clean": 0.0923,
+        "j": 0.4663
+      },
+      {
+        "component": "LuminanceVariance",
+        "threshold": 57,
+        "tpr": 0.4887,
+        "fpr": 0.029,
+        "fpr_tono": 0.0201,
+        "fpr_clean": 0.0507,
+        "j": 0.4596
+      },
+      {
+        "component": "LuminanceMean",
+        "threshold": 25,
+        "tpr": 0.4951,
+        "fpr": 0.0544,
+        "fpr_tono": 0.0023,
+        "fpr_clean": 0.1804,
+        "j": 0.4407
+      }
+    ],
+    "la_1": [
+      {
+        "component": "InterEyeDistance",
+        "threshold": 93,
+        "tpr": 0.9935,
+        "fpr": 0.6476,
+        "fpr_tono": 0.9156,
+        "fpr_clean": 0.0,
+        "j": 0.3459
+      },
+      {
+        "component": "BackgroundUniformity",
+        "threshold": 92,
+        "tpr": 0.9351,
+        "fpr": 0.6521,
+        "fpr_tono": 0.8395,
+        "fpr_clean": 0.1992,
+        "j": 0.283
+      },
+      {
+        "component": "IlluminationUniformity",
+        "threshold": 82,
+        "tpr": 0.8831,
+        "fpr": 0.6541,
+        "fpr_tono": 0.8702,
+        "fpr_clean": 0.1319,
+        "j": 0.229
+      }
+    ],
+    "la_2": [
+      {
+        "component": "InterEyeDistance",
+        "threshold": 94,
+        "tpr": 1.0,
+        "fpr": 0.6521,
+        "fpr_tono": 0.9214,
+        "fpr_clean": 0.0,
+        "j": 0.3479
+      },
+      {
+        "component": "BackgroundUniformity",
+        "threshold": 92,
+        "tpr": 0.934,
+        "fpr": 0.6525,
+        "fpr_tono": 0.8397,
+        "fpr_clean": 0.1992,
+        "j": 0.2815
+      },
+      {
+        "component": "IlluminationUniformity",
+        "threshold": 83,
+        "tpr": 0.8911,
+        "fpr": 0.6721,
+        "fpr_tono": 0.8868,
+        "fpr_clean": 0.1527,
+        "j": 0.2189
+      }
+    ],
+    "light": [
+      {
+        "component": "OverExposurePrevention",
+        "threshold": 93,
+        "tpr": 0.8824,
+        "fpr": 0.0128,
+        "fpr_tono": 0.0121,
+        "fpr_clean": 0.0146,
+        "j": 0.8696
+      },
+      {
+        "component": "LuminanceVariance",
+        "threshold": 64,
+        "tpr": 0.7794,
+        "fpr": 0.0883,
+        "fpr_tono": 0.0868,
+        "fpr_clean": 0.0923,
+        "j": 0.6911
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 93,
+        "tpr": 1.0,
+        "fpr": 0.6636,
+        "fpr_tono": 0.9205,
+        "fpr_clean": 0.0,
+        "j": 0.3364
+      }
+    ],
+    "mkup": [
+      {
+        "component": "InterEyeDistance",
+        "threshold": 94,
+        "tpr": 1.0,
+        "fpr": 0.6598,
+        "fpr_tono": 0.9239,
+        "fpr_clean": 0.0,
+        "j": 0.3402
+      },
+      {
+        "component": "HeadSize",
+        "threshold": 17,
+        "tpr": 0.7435,
+        "fpr": 0.4219,
+        "fpr_tono": 0.5575,
+        "fpr_clean": 0.0833,
+        "j": 0.3215
+      },
+      {
+        "component": "LuminanceVariance",
+        "threshold": 84,
+        "tpr": 0.8743,
+        "fpr": 0.566,
+        "fpr_tono": 0.6886,
+        "fpr_clean": 0.2595,
+        "j": 0.3084
+      }
+    ],
+    "oof": [
+      {
+        "component": "Sharpness",
+        "threshold": 74,
+        "tpr": 0.9866,
+        "fpr": 0.0705,
+        "fpr_tono": 0.0782,
+        "fpr_clean": 0.052,
+        "j": 0.916
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 94,
+        "tpr": 1.0,
+        "fpr": 0.6524,
+        "fpr_tono": 0.9216,
+        "fpr_clean": 0.0,
+        "j": 0.3476
+      },
+      {
+        "component": "IlluminationUniformity",
+        "threshold": 85,
+        "tpr": 0.9329,
+        "fpr": 0.7015,
+        "fpr_tono": 0.9127,
+        "fpr_clean": 0.1895,
+        "j": 0.2314
+      }
+    ],
+    "pixel": [
+      {
+        "component": "Sharpness",
+        "threshold": 99,
+        "tpr": 0.8457,
+        "fpr": 0.3621,
+        "fpr_tono": 0.3402,
+        "fpr_clean": 0.415,
+        "j": 0.4835
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 94,
+        "tpr": 1.0,
+        "fpr": 0.6515,
+        "fpr_tono": 0.9213,
+        "fpr_clean": 0.0,
+        "j": 0.3485
+      },
+      {
+        "component": "IlluminationUniformity",
+        "threshold": 78,
+        "tpr": 0.8521,
+        "fpr": 0.5769,
+        "fpr_tono": 0.7888,
+        "fpr_clean": 0.0652,
+        "j": 0.2752
+      }
+    ],
+    "poster": [
+      {
+        "component": "DynamicRange",
+        "threshold": 92,
+        "tpr": 0.9772,
+        "fpr": 0.4357,
+        "fpr_tono": 0.2026,
+        "fpr_clean": 0.9993,
+        "j": 0.5415
+      },
+      {
+        "component": "LuminanceVariance",
+        "threshold": 81,
+        "tpr": 0.8274,
+        "fpr": 0.4688,
+        "fpr_tono": 0.5709,
+        "fpr_clean": 0.2221,
+        "j": 0.3585
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 94,
+        "tpr": 1.0,
+        "fpr": 0.6518,
+        "fpr_tono": 0.9214,
+        "fpr_clean": 0.0,
+        "j": 0.3482
+      }
+    ],
+    "sat": [
+      {
+        "component": "NaturalColour",
+        "threshold": 100,
+        "tpr": 0.791,
+        "fpr": 0.0039,
+        "fpr_tono": 0.0052,
+        "fpr_clean": 0.0007,
+        "j": 0.7871
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 94,
+        "tpr": 1.0,
+        "fpr": 0.6515,
+        "fpr_tono": 0.9213,
+        "fpr_clean": 0.0,
+        "j": 0.3485
+      },
+      {
+        "component": "BackgroundUniformity",
+        "threshold": 91,
+        "tpr": 0.9228,
+        "fpr": 0.619,
+        "fpr_tono": 0.802,
+        "fpr_clean": 0.177,
+        "j": 0.3038
+      }
+    ],
+    "sm": [
+      {
+        "component": "MouthClosed",
+        "threshold": 96,
+        "tpr": 0.8977,
+        "fpr": 0.0734,
+        "fpr_tono": 0.0075,
+        "fpr_clean": 0.2332,
+        "j": 0.8242
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "threshold": 89,
+        "tpr": 0.9571,
+        "fpr": 0.186,
+        "fpr_tono": 0.0843,
+        "fpr_clean": 0.4323,
+        "j": 0.7711
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 93,
+        "tpr": 1.0,
+        "fpr": 0.6476,
+        "fpr_tono": 0.9151,
+        "fpr_clean": 0.0,
+        "j": 0.3524
+      }
+    ],
+    "sun": [
+      {
+        "component": "EyesVisible",
+        "threshold": 52,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "fpr_tono": 0.0,
+        "fpr_clean": 0.0,
+        "j": 1.0
+      },
+      {
+        "component": "FaceOcclusionPrevention",
+        "threshold": 83,
+        "tpr": 1.0,
+        "fpr": 0.0006,
+        "fpr_tono": 0.0008,
+        "fpr_clean": 0.0,
+        "j": 0.9994
+      },
+      {
+        "component": "ExpressionNeutrality",
+        "threshold": 96,
+        "tpr": 0.9686,
+        "fpr": 0.3931,
+        "fpr_tono": 0.361,
+        "fpr_clean": 0.4726,
+        "j": 0.5755
+      }
+    ],
+    "tq": [
+      {
+        "component": "HeadPoseYawFrontal",
+        "threshold": 100,
+        "tpr": 0.9597,
+        "fpr": 0.0215,
+        "fpr_tono": 0.0221,
+        "fpr_clean": 0.0201,
+        "j": 0.9381
+      },
+      {
+        "component": "BackgroundUniformity",
+        "threshold": 89,
+        "tpr": 0.9113,
+        "fpr": 0.5529,
+        "fpr_tono": 0.7161,
+        "fpr_clean": 0.1374,
+        "j": 0.3584
+      },
+      {
+        "component": "InterEyeDistance",
+        "threshold": 73,
+        "tpr": 0.4274,
+        "fpr": 0.0793,
+        "fpr_tono": 0.1104,
+        "fpr_clean": 0.0,
+        "j": 0.3481
+      }
+    ],
+    "zoom": [
+      {
+        "component": "MarginAboveTheFace",
+        "threshold": 2,
+        "tpr": 0.9965,
+        "fpr": 0.0223,
+        "fpr_tono": 0.0314,
+        "fpr_clean": 0.0,
+        "j": 0.9743
+      },
+      {
+        "component": "Sharpness",
+        "threshold": 92,
+        "tpr": 0.8235,
+        "fpr": 0.1256,
+        "fpr_tono": 0.1342,
+        "fpr_clean": 0.1048,
+        "j": 0.6979
+      },
+      {
+        "component": "BackgroundUniformity",
+        "threshold": 77,
+        "tpr": 0.7889,
+        "fpr": 0.1697,
+        "fpr_tono": 0.2259,
+        "fpr_clean": 0.0333,
+        "j": 0.6192
+      }
+    ]
+  },
+  "coverage": {
+    "sun/EyesVisible": {
+      "status": "validated",
+      "column": "EyesVisible.scalar",
+      "threshold": 52,
+      "fraction_flagged": {
+        "cfd": 0.0,
+        "cfd_neutral": 0.0,
+        "feret": 0.0263,
+        "glint": 0.0642,
+        "tono_all": 0.0588
+      }
+    },
+    "light/OverExposure": {
+      "status": "validated",
+      "column": "OverExposurePrevention.scalar",
+      "threshold": 93,
+      "fraction_flagged": {
+        "cfd": 0.0146,
+        "cfd_neutral": 0.0012,
+        "feret": 0.0467,
+        "glint": 0.0351,
+        "tono_all": 0.0277
+      }
+    },
+    "oof/Sharpness": {
+      "status": "validated",
+      "column": "Sharpness.scalar",
+      "threshold": 74,
+      "fraction_flagged": {
+        "cfd": 0.052,
+        "cfd_neutral": 0.0158,
+        "feret": 0.0394,
+        "glint": 0.1381,
+        "tono_all": 0.1496
+      }
+    },
+    "cap/NoHeadCoverings": {
+      "status": "validated",
+      "column": "NoHeadCoverings.scalar",
+      "threshold": 61,
+      "fraction_flagged": {
+        "cfd": 0.0056,
+        "cfd_neutral": 0.0097,
+        "feret": 0.0188,
+        "glint": 0.2849,
+        "tono_all": 0.0535
+      }
+    },
+    "ce+ceg/EyesOpen": {
+      "status": "validated",
+      "column": "EyesOpen.scalar",
+      "threshold": 89,
+      "fraction_flagged": {
+        "cfd": 0.0049,
+        "cfd_neutral": 0.0,
+        "feret": 0.1777,
+        "glint": 0.0797,
+        "tono_all": 0.0765
+      }
+    },
+    "sm/MouthClosed": {
+      "status": "validated",
+      "column": "MouthClosed.scalar",
+      "threshold": 96,
+      "fraction_flagged": {
+        "cfd": 0.2332,
+        "cfd_neutral": 0.0207,
+        "feret": 0.3867,
+        "glint": 0.652,
+        "tono_all": 0.0786
+      }
+    },
+    "sm/ExpressionNeutrality": {
+      "status": "validated",
+      "column": "ExpressionNeutrality.scalar",
+      "threshold": 88,
+      "fraction_flagged": {
+        "cfd": 0.4316,
+        "cfd_neutral": 0.0158,
+        "feret": 0.5525,
+        "glint": 0.8491,
+        "tono_all": 0.1411
+      }
+    },
+    "expos/LuminanceMean": {
+      "status": "weak",
+      "column": "LuminanceMean.scalar",
+      "threshold": 25,
+      "fraction_flagged": {
+        "cfd": 0.1804,
+        "cfd_neutral": 0.1215,
+        "feret": 0.5014,
+        "glint": 0.1848,
+        "tono_all": 0.0425
+      }
+    },
+    "expos/UnderExposure": {
+      "status": "no_signal",
+      "column": "UnderExposurePrevention.scalar",
+      "threshold": 100,
+      "fraction_flagged": {
+        "cfd": 0.0118,
+        "cfd_neutral": 0.0109,
+        "feret": 0.1889,
+        "glint": 0.0742,
+        "tono_all": 0.019
+      }
+    },
+    "expos/OverExposure": {
+      "status": "no_signal",
+      "column": "OverExposurePrevention.scalar",
+      "threshold": 99,
+      "fraction_flagged": {
+        "cfd": 0.1159,
+        "cfd_neutral": 0.0486,
+        "feret": 0.1606,
+        "glint": 0.0438,
+        "tono_all": 0.0549
+      }
+    },
+    "sat/NaturalColour": {
+      "status": "validated",
+      "column": "NaturalColour.scalar",
+      "threshold": 100,
+      "fraction_flagged": {
+        "cfd": 0.0007,
+        "cfd_neutral": 0.0012,
+        "feret": 0.0494,
+        "glint": 0.2849,
+        "tono_all": 0.0696
+      }
+    },
+    "zoom/MarginAbove": {
+      "status": "validated",
+      "column": "MarginAboveTheFace.scalar",
+      "threshold": 2,
+      "fraction_flagged": {
+        "cfd": 0.0,
+        "cfd_neutral": 0.0,
+        "feret": 0.0342,
+        "glint": 0.9522,
+        "tono_all": 0.105
+      }
+    }
+  },
+  "what_if": {
+    "sm/MouthClosed": {
+      "column": "MouthClosed.scalar",
+      "rows": [
+        {
+          "threshold": 50,
+          "tpr": 0.0,
+          "fpr_tono": 0.0,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.0049,
+            "cfd_neutral": 0.0,
+            "feret": 0.0112,
+            "glint": 0.031,
+            "tono_all": 0.0
+          }
+        },
+        {
+          "threshold": 60,
+          "tpr": 0.0,
+          "fpr_tono": 0.0,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.0167,
+            "cfd_neutral": 0.0,
+            "feret": 0.0134,
+            "glint": 0.0549,
+            "tono_all": 0.0
+          }
+        },
+        {
+          "threshold": 70,
+          "tpr": 0.0,
+          "fpr_tono": 0.0,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.0312,
+            "cfd_neutral": 0.0,
+            "feret": 0.0224,
+            "glint": 0.1079,
+            "tono_all": 0.0
+          }
+        },
+        {
+          "threshold": 80,
+          "tpr": 0.0,
+          "fpr_tono": 0.0,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.1027,
+            "cfd_neutral": 0.0,
+            "feret": 0.0489,
+            "glint": 0.2338,
+            "tono_all": 0.0
+          }
+        },
+        {
+          "threshold": 85,
+          "tpr": 0.0792,
+          "fpr_tono": 0.0,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.1617,
+            "cfd_neutral": 0.0,
+            "feret": 0.0894,
+            "glint": 0.3484,
+            "tono_all": 0.0063
+          }
+        },
+        {
+          "threshold": 90,
+          "tpr": 0.5281,
+          "fpr_tono": 0.0006,
+          "fpr_clean": 0.0012,
+          "coverage": {
+            "cfd": 0.1971,
+            "cfd_neutral": 0.0012,
+            "feret": 0.1643,
+            "glint": 0.459,
+            "tono_all": 0.0427
+          }
+        },
+        {
+          "threshold": 96,
+          "tpr": 0.8977,
+          "fpr_tono": 0.0075,
+          "fpr_clean": 0.0207,
+          "coverage": {
+            "cfd": 0.2332,
+            "cfd_neutral": 0.0207,
+            "feret": 0.3867,
+            "glint": 0.652,
+            "tono_all": 0.0786
+          }
+        }
+      ]
+    },
+    "sm/ExpressionNeutrality": {
+      "column": "ExpressionNeutrality.scalar",
+      "rows": [
+        {
+          "threshold": 20,
+          "tpr": 0.165,
+          "fpr_tono": 0.0006,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.3463,
+            "cfd_neutral": 0.0,
+            "feret": 0.0909,
+            "glint": 0.2461,
+            "tono_all": 0.0137
+          }
+        },
+        {
+          "threshold": 30,
+          "tpr": 0.33,
+          "fpr_tono": 0.0011,
+          "fpr_clean": 0.0,
+          "coverage": {
+            "cfd": 0.3976,
+            "cfd_neutral": 0.0,
+            "feret": 0.1186,
+            "glint": 0.3618,
+            "tono_all": 0.0274
+          }
+        },
+        {
+          "threshold": 40,
+          "tpr": 0.462,
+          "fpr_tono": 0.0014,
+          "fpr_clean": 0.0012,
+          "coverage": {
+            "cfd": 0.4087,
+            "cfd_neutral": 0.0012,
+            "feret": 0.1428,
+            "glint": 0.4475,
+            "tono_all": 0.0382
+          }
+        },
+        {
+          "threshold": 50,
+          "tpr": 0.5776,
+          "fpr_tono": 0.0043,
+          "fpr_clean": 0.0024,
+          "coverage": {
+            "cfd": 0.4136,
+            "cfd_neutral": 0.0024,
+            "feret": 0.167,
+            "glint": 0.5223,
+            "tono_all": 0.0501
+          }
+        },
+        {
+          "threshold": 60,
+          "tpr": 0.6766,
+          "fpr_tono": 0.0075,
+          "fpr_clean": 0.0024,
+          "coverage": {
+            "cfd": 0.4192,
+            "cfd_neutral": 0.0024,
+            "feret": 0.2033,
+            "glint": 0.5964,
+            "tono_all": 0.0609
+          }
+        },
+        {
+          "threshold": 70,
+          "tpr": 0.7954,
+          "fpr_tono": 0.0138,
+          "fpr_clean": 0.0024,
+          "coverage": {
+            "cfd": 0.4219,
+            "cfd_neutral": 0.0024,
+            "feret": 0.2848,
+            "glint": 0.6763,
+            "tono_all": 0.0762
+          }
+        },
+        {
+          "threshold": 80,
+          "tpr": 0.8779,
+          "fpr_tono": 0.0264,
+          "fpr_clean": 0.0061,
+          "coverage": {
+            "cfd": 0.4261,
+            "cfd_neutral": 0.0061,
+            "feret": 0.4104,
+            "glint": 0.7663,
+            "tono_all": 0.0944
+          }
+        },
+        {
+          "threshold": 88,
+          "tpr": 0.9472,
+          "fpr_tono": 0.0711,
+          "fpr_clean": 0.0158,
+          "coverage": {
+            "cfd": 0.4316,
+            "cfd_neutral": 0.0158,
+            "feret": 0.5525,
+            "glint": 0.8491,
+            "tono_all": 0.1411
+          }
+        }
+      ]
+    }
+  }
+}
