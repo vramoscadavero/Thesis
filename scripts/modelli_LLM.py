@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 from datetime import datetime
 from llama_server import avvia_server, wait_server, ferma_server
-from genera_prompt import genera_prompt
+#from genera_prompt import genera_prompt
+import pandas as pd
 
 modelli = [
     #{"label": "LFM2-1.2B",   "repo": "LiquidAI/LFM2-1.2B-GGUF",                    "quant": "Q4_K_M"},
@@ -22,7 +23,7 @@ modelli = [
 
 SERVER_URL = "http://127.0.0.1:18080"
 
-results_dir = Path("./outputs/LLM/glint")
+results_dir = Path("./outputs/LLM/feret")
 soglie_path = Path("./outputs/soglie/soglie_v3.json")
 results_dir.mkdir(parents=True, exist_ok=True)
 
@@ -47,9 +48,8 @@ def chiama_modello_testo(prompt):
     return testo, tempo, dati["usage"]["prompt_tokens"], dati["usage"]["completion_tokens"]
 
 def main():
-    dataset = genera_prompt("data/glint/ofiq_glint_10003.csv", 
-                            soglie_path=soglie_path,
-                            out_dir=results_dir)
+    #dataset = genera_prompt("data/glint/ofiq_glint_10003.csv", soglie_path=soglie_path,out_dir=results_dir)
+    dataset = pd.read_csv("outputs/prompts/prompt_feret_v5.csv").sample(30, random_state=42)
 
     csv_path = results_dir / f"risultati_llm_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
     campi = ["timestamp", "modello", "file", "prompt", "risposta",
