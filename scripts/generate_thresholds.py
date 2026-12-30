@@ -46,6 +46,11 @@ TONO_GRID = range(1, 101)   # candidate thresholds t for the rule  scalar < t
 TONO_MIN_POS = 20           # fewer valid samples -> no_data
 TONO_WEAK_J = 0.3           # best Youden J below this -> no_signal
 TONO_TIE_TOL = 0.005        # thresholds whose J is within this of the best are "tied": take the middle one
+# Subject of an image = first regex group applied to the file name (no folders).
+# TONO: S647458820-GF-A61-EAF-T03-S1-LH-C1-I0003-F00.png -> S647458820 (the same base photos appear in many folders)
+# CFD : CFD-AF-200-228-N.jpg -> CFD-AF-200 (one person). A file that does not match becomes its own subject.
+DEFAULT_TONO_SUBJECT = r"^(S\d+)-"
+DEFAULT_CFD_SUBJECT = r"(CFD-[A-Z]{2}-\d+)-"
 COVERAGE_LOW, COVERAGE_HIGH = 0.02, 0.30   # a fact should fire on roughly 2-30% of a dataset ("neither always nor never")
 # FERET file names carry the pose code (e.g. 00266_940128_pl.png). Standard FERET meaning (confirm with dvd1_recordings.csv):
 # fa/fb frontal, ql/qr quarter left/right, hl/hr half left/right, pl/pr profile, ra/rb/rc random/other poses.
@@ -256,22 +261,90 @@ def _rounded(row):
     return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}
 
 
-def tono_thresholds(tono, clean, clean_neutral, min_tpr, max_fpr, max_fpr_clean):
-    """One entry per rule of TONO_RULES. Key = '<folder>+<folder>/<component>'."""
+def add_subject(df, regex, filename_col="Filename"):
+    """Add '_subject' (first group of `regex` on the file name without folders; unmatched file -> its own name)
+    and '_subject_matched' (True when the regex matched)."""
+    base = pl.col(filename_col).cast(pl.Utf8).str.replace(r"^.*[\\/]", "")
+    sub = base.str.extract(regex, 1)
+    return df.with_columns(pl.coalesce([sub, base.str.replace(r"\.[^.]*$", "")]).alias("_subject"),
+                           sub.is_not_null().alias("_subject_matched"))
+
+
+def subject_split(df, frac, seed):
+    """Seeded random split of the SUBJECTS of df: returns (set of calibration subjects, info). The same person
+    never ends up on both sides, so the validation part is really unseen."""
+    subjects = sorted(df["_subject"].unique().to_list())
+    order = np.random.default_rng(seed).permutation(len(subjects))
+    n_cal = int(round(len(subjects) * frac))
+    calib = {subjects[i] for i in order[:n_cal]}
+    return calib, {"n_subjects": len(subjects), "n_calibration": n_cal, "n_validation": len(subjects) - n_cal,
+                   "matched_regex": round(float(df["_subject_matched"].mean()), 4)}
+
+
+def part(df, calib, calibration=True):
+    """Rows of df whose subject is (calibration=True) / is not (False) in the calibration set. None stays None."""
+    if df is None:
+        return None
+    m = pl.col("_subject").is_in(sorted(calib))
+    return df.filter(m if calibration else ~m)
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson confidence interval of a proportion k/n (honest even with few samples)."""
+    if n == 0:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(float(max(0.0, c - h)), 4), round(float(min(1.0, c + h)), 4)]
+
+
+def _samples(tono, clean, clean_neutral, folders, comp):
+    """(column, positives, TONO negatives, clean negatives, used neutral-only CFD?) for one rule, or None."""
+    col = find_scalar_column(tono, comp)
+    if col is None:
+        return None
+    in_pos = pl.col("folder").is_in(folders)
+    pos = tono.filter(in_pos)[col].drop_nulls().to_numpy()
+    neg_tono = tono.filter(~in_pos)[col].drop_nulls().to_numpy()
+    use_neutral = comp in EXPRESSION_COMPONENTS and clean_neutral is not None
+    ref = clean_neutral if use_neutral else clean
+    neg_clean = ref[col].drop_nulls().to_numpy() if ref is not None and col in ref.columns else np.array([])
+    return col, pos, neg_tono, neg_clean, use_neutral
+
+
+def holdout_metrics(pos, neg_tono, neg_clean, t, min_tpr, max_fpr, max_fpr_clean):
+    """TPR / FPR of the rule 'scalar < t' on UNSEEN data, with 95% intervals and a verdict:
+    confirmed = the same limits used to choose the threshold (min TPR, max FPR, max FPR on clean) hold here too."""
+    neg_all = np.concatenate([neg_tono, neg_clean])
+    out = {"n_pos": int(len(pos)), "n_neg_tono": int(len(neg_tono)), "n_neg_clean": int(len(neg_clean))}
+    if len(pos) < TONO_MIN_POS or len(neg_all) < TONO_MIN_POS:
+        return {**out, "verdict": "too_few_samples"}
+    k_pos, k_neg = int((pos < t).sum()), int((neg_all < t).sum())
+    tpr, fpr = k_pos / len(pos), k_neg / len(neg_all)
+    fpr_tono = float((neg_tono < t).mean()) if len(neg_tono) else None
+    fpr_clean = float((neg_clean < t).mean()) if len(neg_clean) else None
+    ok = tpr >= min_tpr and fpr <= max_fpr and (fpr_clean is None or fpr_clean <= max_fpr_clean)
+    return {**out, "tpr": round(tpr, 4), "tpr_ci": wilson(k_pos, len(pos)), "fpr": round(fpr, 4),
+            "fpr_ci": wilson(k_neg, len(neg_all)), "fpr_tono": None if fpr_tono is None else round(fpr_tono, 4),
+            "fpr_clean": None if fpr_clean is None else round(fpr_clean, 4), "j": round(tpr - fpr, 4),
+            "verdict": "confirmed" if ok else "not_confirmed"}
+
+
+def tono_thresholds(tono, clean, clean_neutral, min_tpr, max_fpr, max_fpr_clean, val=None):
+    """One entry per rule of TONO_RULES. Key = '<folder>+<folder>/<component>'.
+    The threshold is chosen on (tono, clean, clean_neutral). If val=(tono_val, clean_val, clean_neutral_val) is given,
+    TPR/FPR at the chosen threshold are also measured there (entry['validation'])."""
     out = {}
     for folders, comp in TONO_RULES:
         key = f"{'+'.join(folders)}/{comp}"
         entry = {"folders": folders, "component": comp}
-        col = find_scalar_column(tono, comp)
-        if col is None:
+        smp = _samples(tono, clean, clean_neutral, folders, comp)
+        if smp is None:
             out[key] = {**entry, "status": "missing_column"}
             continue
-        in_pos = pl.col("folder").is_in(folders)
-        pos = tono.filter(in_pos)[col].drop_nulls().to_numpy()
-        neg_tono = tono.filter(~in_pos)[col].drop_nulls().to_numpy()
-        use_neutral = comp in EXPRESSION_COMPONENTS and clean_neutral is not None
-        ref = clean_neutral if use_neutral else clean
-        neg_clean = ref[col].drop_nulls().to_numpy() if ref is not None and col in ref.columns else np.array([])
+        col, pos, neg_tono, neg_clean, use_neutral = smp
         entry.update(column=col, clean_negatives="neutral_only" if use_neutral else "all",
                      n_pos=int(len(pos)), n_neg_tono=int(len(neg_tono)), n_neg_clean=int(len(neg_clean)))
         if len(pos) < TONO_MIN_POS or len(neg_tono) + len(neg_clean) < TONO_MIN_POS:
@@ -288,7 +361,37 @@ def tono_thresholds(tono, clean, clean_neutral, min_tpr, max_fpr, max_fpr_clean)
                 for f in folders}
         entry["reference"] = {str(r["threshold"]): {"tpr": round(r["tpr"], 4), "fpr": round(r["fpr"], 4)}
                               for r in scan if r["threshold"] in REFERENCE_T}
+        if val is not None:
+            vs = _samples(val[0], val[1], val[2], folders, comp)
+            entry["validation"] = ({"verdict": "missing_column"} if vs is None else
+                                   holdout_metrics(vs[1], vs[2], vs[3], best["threshold"], min_tpr, max_fpr, max_fpr_clean))
         out[key] = entry
+    return out
+
+
+def summarise_repeats(runs):
+    """runs: list of tono_thresholds() outputs (different subject splits). Stability of threshold and hold-out numbers."""
+    acc = {}
+    for res in runs:
+        for key, e in res.items():
+            if "threshold" not in e:
+                continue
+            d = acc.setdefault(key, {"t": [], "tpr": [], "fpr": [], "ok": []})
+            d["t"].append(e["threshold"])
+            v = e.get("validation", {})
+            if "tpr" in v:
+                d["tpr"].append(v["tpr"])
+                d["fpr"].append(v["fpr"])
+                d["ok"].append(v["verdict"] == "confirmed")
+    out = {}
+    for key, d in acc.items():
+        out[key] = {"n_splits": len(d["t"]), "threshold_min": min(d["t"]), "threshold_median": float(np.median(d["t"])),
+                    "threshold_max": max(d["t"]),
+                    "val_tpr_mean": round(float(np.mean(d["tpr"])), 4) if d["tpr"] else None,
+                    "val_tpr_min": round(float(np.min(d["tpr"])), 4) if d["tpr"] else None,
+                    "val_fpr_mean": round(float(np.mean(d["fpr"])), 4) if d["fpr"] else None,
+                    "val_fpr_max": round(float(np.max(d["fpr"])), 4) if d["fpr"] else None,
+                    "confirmed_share": round(float(np.mean(d["ok"])), 4) if d["ok"] else None}
     return out
 
 
@@ -463,6 +566,33 @@ def print_what_if(key, res, names=("cfd_neutral", "feret", "glint")):
         print(f"{r['threshold']:<5}{r['tpr']:>7.2f}{r['fpr_tono']:>9.3f}{r['fpr_clean']:>10.3f}" + cells)
 
 
+def print_holdout(rules, info):
+    ci = lambda v: "n/a" if not v else f"[{v[0]:.2f},{v[1]:.2f}]"
+    print(f"\nHOLD-OUT VALIDATION (threshold chosen on calibration subjects; measured on UNSEEN subjects; 95% Wilson interval)")
+    print(f"subjects  TONO: {info['tono']['n_calibration']} calibration / {info['tono']['n_validation']} validation   "
+          f"CFD: {info['cfd']['n_calibration']} / {info['cfd']['n_validation']}")
+    print(f"{'rule':<26}{'t<':<5}{'TPR_cal':>8}{'TPR_val':>9} {'95% CI':<12}{'FPR_val':>8}{'FPRclean':>9}{'n_pos':>6}  verdict")
+    for key, d in rules.items():
+        v = d.get("validation")
+        if v is None or "threshold" not in d:
+            continue
+        if "tpr" not in v:
+            print(f"{key:<26}{d['threshold']:<5}{d['tpr']:>8.2f}{'':>9} {'':<12}{'':>8}{'':>9}{v['n_pos']:>6}  {v['verdict']}")
+            continue
+        fc = "n/a" if v["fpr_clean"] is None else f"{v['fpr_clean']:.3f}"
+        print(f"{key:<26}{d['threshold']:<5}{d['tpr']:>8.2f}{v['tpr']:>9.2f} {ci(v['tpr_ci']):<12}{v['fpr']:>8.3f}{fc:>9}{v['n_pos']:>6}  {v['verdict']}")
+
+
+def print_repeats(rep):
+    print("\nSTABILITY over repeated subject splits (threshold chosen each time on the calibration part)")
+    print(f"{'rule':<26}{'splits':>7}{'t min':>7}{'t med':>7}{'t max':>7}{'valTPR':>8}{'minTPR':>8}{'valFPR':>8}{'maxFPR':>8}{'confirmed':>11}")
+    f = lambda x: "n/a" if x is None else f"{x:.2f}"
+    for key, d in rep.items():
+        print(f"{key:<26}{d['n_splits']:>7}{d['threshold_min']:>7.0f}{d['threshold_median']:>7.0f}{d['threshold_max']:>7.0f}"
+              f"{f(d['val_tpr_mean']):>8}{f(d['val_tpr_min']):>8}{f(d['val_fpr_mean']):>8}{f(d['val_fpr_max']):>8}"
+              f"{f(d['confirmed_share']):>11}")
+
+
 # --------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
@@ -481,8 +611,19 @@ def main():
     ap.add_argument("--neutral-values", nargs="+", default=None, help="values of that column meaning neutral, e.g. N")
     ap.add_argument("--try", dest="try_rules", nargs="*", default=[], metavar="RULE=t1,t2,...",
                     help="what-if table (needs --tono), e.g. sm/MouthClosed=80,90,96 sm/ExpressionNeutrality=40,60,88")
+    ap.add_argument("--calib-frac", type=float, default=None,
+                    help="hold-out: fraction of the SUBJECTS (e.g. 0.7) used to choose each TONO threshold; "
+                         "TPR/FPR are measured on the other subjects. Default: no split (old behaviour)")
+    ap.add_argument("--seed", type=int, default=42, help="seed of the subject split")
+    ap.add_argument("--repeats", type=int, default=1, help="with --calib-frac: repeat with seed, seed+1, ... and report the stability")
+    ap.add_argument("--tono-subject-regex", default=DEFAULT_TONO_SUBJECT, help="group 1 = subject, applied to the TONO file name")
+    ap.add_argument("--cfd-subject-regex", default=DEFAULT_CFD_SUBJECT, help="group 1 = subject, applied to the CFD file name")
     ap.add_argument("--out", required=True, help="e.g. outputs/thresholds/thresholds_v1.json")
     args = ap.parse_args()
+    if args.calib_frac is not None and not (0.0 < args.calib_frac < 1.0):
+        ap.error("--calib-frac must be between 0 and 1 (e.g. 0.7)")
+    if args.calib_frac is not None and not args.tono:
+        ap.error("--calib-frac needs --tono")
 
     frames, errors, paths = {}, {}, {}
     for name, files in (("cfd", args.cfd), ("glint", args.glint), ("feret", args.feret)):
@@ -510,10 +651,20 @@ def main():
         "errors_minus1": errors,
         "pose_reliability": pose_reliability(frames["feret"]),
     }
+    split_info = None
     if args.tono:
         max_fpr_clean = args.max_fpr if args.max_fpr_clean is None else args.max_fpr_clean
         tono = load_tono(args.tono)
         print(f"tono: {tono.height} rows, folders: {sorted(tono['folder'].unique().to_list())}")
+        if args.calib_frac is not None:
+            tono = add_subject(tono, args.tono_subject_regex)
+            frames["cfd"] = add_subject(frames["cfd"], args.cfd_subject_regex)
+            for nm, d_ in (("tono", tono), ("cfd", frames["cfd"])):
+                share = float(d_["_subject_matched"].mean())
+                print(f"{nm}: {d_['_subject'].n_unique()} subjects, regex matched {share:.0%} of the file names")
+                if share < 0.9:
+                    print(f"WARNING: the {nm} subject regex matches few files: most images count as their own subject, "
+                          f"so the split is not by person. Check --{nm}-subject-regex")
         clean_neutral = None
         meta_args = [args.cfd_meta, args.meta_key, args.ofiq_key, args.neutral_col, args.neutral_values]
         if any(m is not None for m in meta_args):
@@ -523,7 +674,25 @@ def main():
                                            args.neutral_col, args.neutral_values)
         else:
             print("WARNING: no CFD metadata given: MouthClosed / ExpressionNeutrality use ALL CFD images as clean negatives")
-        doc["tono_calibrated"] = tono_thresholds(tono, frames["cfd"], clean_neutral, args.min_tpr, args.max_fpr, max_fpr_clean)
+        split_info = None
+        if args.calib_frac is None:
+            doc["tono_calibrated"] = tono_thresholds(tono, frames["cfd"], clean_neutral, args.min_tpr, args.max_fpr, max_fpr_clean)
+        else:
+            def run_split(seed):
+                c_t, i_t = subject_split(tono, args.calib_frac, seed)
+                c_c, i_c = subject_split(frames["cfd"], args.calib_frac, seed)
+                cal = (part(tono, c_t), part(frames["cfd"], c_c), part(clean_neutral, c_c))
+                val = (part(tono, c_t, False), part(frames["cfd"], c_c, False), part(clean_neutral, c_c, False))
+                res = tono_thresholds(*cal, args.min_tpr, args.max_fpr, max_fpr_clean, val=val)
+                return res, {"tono": i_t, "cfd": i_c}
+            doc["tono_calibrated"], split_info = run_split(args.seed)
+            everything = tono_thresholds(tono, frames["cfd"], clean_neutral, args.min_tpr, args.max_fpr, max_fpr_clean)
+            for k_, e_ in doc["tono_calibrated"].items():      # for comparison: the threshold chosen on ALL the data
+                if "threshold" in e_ and "threshold" in everything.get(k_, {}):
+                    e_["threshold_all_data"] = everything[k_]["threshold"]
+            if args.repeats > 1:
+                runs = [doc["tono_calibrated"]] + [run_split(args.seed + r)[0] for r in range(1, args.repeats)]
+                doc["tono_repeats"] = summarise_repeats(runs)
         doc["tono_scan"] = tono_scan(tono, frames["cfd"])
         datasets = {"cfd": frames["cfd"], "cfd_neutral": clean_neutral, "feret": frames["feret"],
                     "glint": frames["glint"], "tono_all": tono}
@@ -540,8 +709,16 @@ def main():
             "negatives": "other TONO folders + CFD images (neutral CFD only for expression components, if metadata given)",
             "ties": f"thresholds with J within {TONO_TIE_TOL} of the best are tied: the middle one is chosen",
             "caveat": ("threshold chosen and measured on the same data (no subject split); "
-                       "TONO negatives are other defect folders, so FPR is pessimistic"),
+                       "TONO negatives are other defect folders, so FPR is pessimistic"
+                       if args.calib_frac is None else
+                       "threshold chosen on the calibration subjects, TPR/FPR in 'validation' measured on unseen subjects; "
+                       "TONO negatives are other defect folders (the same base photos with a different defect), "
+                       "so the FPR is pessimistic; coverage and what-if use ALL the images"),
         }
+        if split_info is not None:
+            doc["meta"]["tono"]["split"] = {"calib_frac": args.calib_frac, "seed": args.seed, "repeats": args.repeats,
+                                            "subjects": split_info, "tono_subject_regex": args.tono_subject_regex,
+                                            "cfd_subject_regex": args.cfd_subject_regex}
     if args.cfd_meta and args.meta_key and args.ofiq_key and args.neutral_col:
         labeled = cfd_labels(frames["cfd"], args.cfd_meta, args.meta_key, args.ofiq_key, args.neutral_col)
         doc["cfd_label_checks"] = {}
@@ -569,6 +746,10 @@ def main():
                   f"TPR={d['tpr']:.2f} FPR={d['fpr']:.2f} FPRclean={fc} J={d['j']:.2f} [{d['clean_negatives']}]")
         else:
             print(f"TONO {key:<26} {d['status']}")
+    if split_info is not None:
+        print_holdout(doc["tono_calibrated"], split_info)
+        if "tono_repeats" in doc:
+            print_repeats(doc["tono_repeats"])
     if "coverage" in doc:
         print_coverage(doc["coverage"])
     print_pose_reliability(doc["pose_reliability"])
